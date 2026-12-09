@@ -2096,3 +2096,8 @@ body{background-image:radial-gradient(rgba(157,44,255,.09) 1px,transparent 1.2px
   .nav-dd.open .dd-menu{display:grid}
   .tools .dd-menu a{padding:11px 16px!important;font-size:15px;color:var(--muted)!important}
 }
+
+/* Project page: website scroll video */
+.p-video{max-width:980px;margin:0 auto 40px}
+.p-video video{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line),var(--shadow-sm);background:#fff}
+.p-video figcaption{margin-top:12px;font-size:13px;font-weight:600;color:var(--muted);text-align:center}
