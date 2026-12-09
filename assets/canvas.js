@@ -118,10 +118,49 @@ $$('[data-filter-group]').forEach(g=>{
   });
 });
 
-// ---------- Video sound toggles ----------
-$$('[data-sound-toggle]').forEach(b=>{const v=b.parentElement.querySelector('video');if(!v)return;
-  b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});b.setAttribute('aria-pressed',!v.muted);
-    b.innerHTML=`<i aria-hidden="true" class="fa-solid fa-volume-${v.muted?'xmark':'high'}"></i><span>Turn sound ${v.muted?'on':'off'}</span>`})});
+// ---------- Branded video player ----------
+(()=>{
+  const sv=(d,extra='')=>`<svg viewBox="0 0 24 24" aria-hidden="true"${extra}>${d}</svg>`;
+  const spk='<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/>';
+  const I={
+    play:sv('<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>'),
+    pause:sv('<rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/>'),
+    vol:sv(spk+'<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    mute:sv(spk+'<path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    fs:sv('<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>')
+  };
+  const t=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  $$('video[data-player]').forEach(v=>{
+    const silent=v.hasAttribute('data-silent');
+    const w=document.createElement('div');w.className='vp';v.parentNode.insertBefore(w,v);w.appendChild(v);
+    v.removeAttribute('controls');
+    w.insertAdjacentHTML('beforeend',`<button type="button" class="vp-big" aria-label="Play video">${I.play}</button>
+      <div class="vp-bar"><button type="button" class="vp-btn vp-play" aria-label="Pause">${I.pause}</button>
+      <input class="vp-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek through the video">
+      <span class="vp-time">0:00 / 0:00</span>
+      ${silent?'':`<button type="button" class="vp-btn vp-mute" aria-label="Turn sound on">${I.mute}</button><input class="vp-vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">`}
+      <button type="button" class="vp-btn vp-fs" aria-label="Full screen">${I.fs}</button></div>`);
+    const q=s=>w.querySelector(s),play=q('.vp-play'),big=q('.vp-big'),seek=q('.vp-seek'),time=q('.vp-time'),mute=q('.vp-mute'),vol=q('.vp-vol'),fs=q('.vp-fs');
+    let drag=false;
+    const fill=(el,p)=>el&&el.style.setProperty('--p',(p*100).toFixed(1)+'%');
+    const sync=()=>{const p=v.paused;w.classList.toggle('paused',p);play.innerHTML=p?I.play:I.pause;play.setAttribute('aria-label',p?'Play':'Pause')};
+    const syncVol=()=>{if(!mute)return;const m=v.muted||v.volume===0;mute.innerHTML=m?I.mute:I.vol;mute.setAttribute('aria-label',m?'Turn sound on':'Turn sound off');vol.value=m?0:v.volume;fill(vol,m?0:v.volume)};
+    const toggle=()=>{v.paused?v.play().catch(()=>{}):v.pause()};
+    play.addEventListener('click',toggle);big.addEventListener('click',toggle);v.addEventListener('click',toggle);
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);
+    v.addEventListener('timeupdate',()=>{if(!drag&&v.duration){seek.value=v.currentTime/v.duration*1000;fill(seek,v.currentTime/v.duration)}time.textContent=t(v.currentTime)+' / '+t(v.duration)});
+    v.addEventListener('loadedmetadata',()=>{time.textContent=t(v.currentTime)+' / '+t(v.duration)});
+    seek.addEventListener('input',()=>{drag=true;fill(seek,seek.value/1000);if(v.duration)v.currentTime=seek.value/1000*v.duration});
+    seek.addEventListener('change',()=>{drag=false});
+    if(mute){
+      mute.addEventListener('click',()=>{if(v.muted||v.volume===0){v.muted=false;if(v.volume===0)v.volume=.8}else v.muted=true;syncVol()});
+      vol.addEventListener('input',()=>{v.volume=+vol.value;v.muted=+vol.value===0;syncVol()});
+      v.volume=.8;syncVol();
+    }
+    fs.addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()});
+    sync();
+  });
+})();
 
 // ---------- Nav dropdowns: mobile toggles ----------
 $$('.nav-dd').forEach(d=>{const b=$('.dd-toggle',d);if(!b)return;
