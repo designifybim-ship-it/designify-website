@@ -2070,3 +2070,29 @@ body{background-image:radial-gradient(rgba(157,44,255,.09) 1px,transparent 1.2px
 .spin-card{align-items:start}
 .spin-wheel{position:sticky;top:0}
 @media(max-width:760px){.spin-wheel{position:relative}}
+
+/* ================================================================
+   Nav dropdowns (Services, Portfolio)
+   ================================================================ */
+.nav-dd{position:relative;display:flex;align-items:center}
+.dd-caret{display:inline-block;width:6px;height:6px;margin:-3px 0 0 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .25s var(--ease)}
+.nav-dd:hover>a .dd-caret,.nav-dd:focus-within>a .dd-caret{transform:rotate(225deg) translate(-2px,-2px)}
+.dd-toggle{display:none}
+.dd-menu{position:absolute;top:calc(100% + 14px);left:50%;z-index:900;display:grid;min-width:240px;padding:8px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(157,44,255,.12),0 18px 44px rgba(79,35,120,.18);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .2s,transform .25s var(--ease),visibility .2s}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.tools .dd-menu a{display:block;padding:10px 14px!important;border-radius:10px!important;font-size:14px;font-weight:500;color:#4E4756!important;background:none!important;white-space:nowrap}
+.tools .dd-menu a:hover,.tools .dd-menu a:focus-visible{background:var(--lav)!important;color:var(--purple)!important}
+@media(max-width:980px){
+  .tools{max-height:calc(100vh - 110px);overflow-y:auto}
+  .nav-dd{flex-wrap:wrap}
+  .nav-dd>a{flex:1}
+  .nav-dd>a .dd-caret{display:none}
+  .dd-toggle{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:12px;background:none;color:#4E4756;cursor:pointer}
+  .dd-toggle:hover{background:var(--lav)}
+  .nav-dd.open .dd-toggle .dd-caret{transform:rotate(225deg) translate(-2px,-2px)}
+  .dd-menu,.nav-dd:hover .dd-menu,.nav-dd:focus-within .dd-menu{position:static;display:none;flex-basis:100%;min-width:0;padding:0 0 6px 14px;box-shadow:none;background:none;opacity:1;visibility:visible;transform:none}
+  .dd-menu::before{display:none}
+  .nav-dd.open .dd-menu{display:grid}
+  .tools .dd-menu a{padding:11px 16px!important;font-size:15px;color:var(--muted)!important}
+}

@@ -132,6 +132,14 @@ $$('[data-filter-group]').forEach(g=>{
   });
 });
 
+// ---------- Nav dropdowns: mobile toggles ----------
+$$('.nav-dd').forEach(d=>{const b=$('.dd-toggle',d);if(!b)return;
+  b.addEventListener('click',e=>{e.preventDefault();const o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+
+// ---------- Portfolio: open with a category from ?cat= ----------
+(()=>{const c=new URLSearchParams(location.search).get('cat');if(!c)return;
+  const b=document.querySelector(`[data-filter-group] button[data-filter="${CSS.escape(c)}"]`);if(b)b.click()})();
+
 // ---------- Services page: highlight current group tab ----------
 const st=$('.sticky-tabs[data-spy]');
 if(st){const links=$$('a',st);
