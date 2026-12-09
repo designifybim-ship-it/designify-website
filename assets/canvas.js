@@ -7,20 +7,6 @@ const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-// ---------- Page transition curtain ----------
-if(!reduce){
-  const cur=document.createElement('div');cur.className='curtain';document.body.appendChild(cur);
-  if(sessionStorage.getItem('dfy-curtain')){cur.classList.add('in');sessionStorage.removeItem('dfy-curtain')}
-  document.addEventListener('click',e=>{
-    const a=e.target.closest('a[href]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;
-    const url=new URL(a.href,location.href);
-    if(url.origin!==location.origin||url.pathname===location.pathname||!/^(?:\/$|\/(?:projects\/)?[a-z0-9-]+(?:\.html)?)$/.test(url.pathname))return;
-    e.preventDefault();try{sessionStorage.setItem('dfy-curtain','1')}catch{}
-    cur.classList.remove('in');cur.classList.add('out');setTimeout(()=>location.href=a.href,480);
-  });
-  addEventListener('pageshow',e=>{if(e.persisted)cur.classList.remove('out','in')});
-}
-
 // ---------- Toolbar ----------
 const top=$('.topbar');
 if(top){const f=()=>top.classList.toggle('scrolled',scrollY>10);addEventListener('scroll',f,{passive:true});f()}
@@ -136,9 +122,9 @@ $$('[data-filter-group]').forEach(g=>{
 $$('.nav-dd').forEach(d=>{const b=$('.dd-toggle',d);if(!b)return;
   b.addEventListener('click',e=>{e.preventDefault();const o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
 
-// ---------- Portfolio: open with a category from ?cat= ----------
+// ---------- Portfolio: old ?cat= links jump to the category section ----------
 (()=>{const c=new URLSearchParams(location.search).get('cat');if(!c)return;
-  const b=document.querySelector(`[data-filter-group] button[data-filter="${CSS.escape(c)}"]`);if(b)b.click()})();
+  const el=document.getElementById(c);if(el)setTimeout(()=>el.scrollIntoView(),50)})();
 
 // ---------- Services page: highlight current group tab ----------
 const st=$('.sticky-tabs[data-spy]');

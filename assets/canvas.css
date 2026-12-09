@@ -428,12 +428,6 @@ section{position:relative;padding:64px 0}
 .whatsapp-contact.bubble-dismissed .whatsapp-bubble{opacity:0;transform:translateY(-50%) translateX(8px)}
 @media(max-width:560px){.contact-dock{right:14px;bottom:14px}.whatsapp-contact,.whatsapp-contact img{width:52px;height:52px}}
 
-/* Page transition curtain */
-.curtain{position:fixed;inset:0;z-index:9999;pointer-events:none;background:var(--grad);transform:scaleY(0);transform-origin:bottom}
-.curtain.out{animation:curtainOut .55s var(--ease) forwards}
-.curtain.in{transform:scaleY(1);transform-origin:top;animation:curtainIn .6s var(--ease) .05s forwards}
-@keyframes curtainOut{to{transform:scaleY(1)}}
-@keyframes curtainIn{to{transform:scaleY(0)}}
 #progress{position:fixed;left:0;bottom:0;height:3px;width:0;background:var(--grad);z-index:990}
 
 /* =====================================================================
@@ -2101,3 +2095,40 @@ body{background-image:radial-gradient(rgba(157,44,255,.09) 1px,transparent 1.2px
 .p-video{max-width:980px;margin:0 auto 40px}
 .p-video video{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px var(--line),var(--shadow-sm);background:#fff}
 .p-video figcaption{margin-top:12px;font-size:13px;font-weight:600;color:var(--muted);text-align:center}
+
+/* ================================================================
+   Portfolio: category spotlights + galleries (Dec 2026)
+   ================================================================ */
+.pf-cats{display:flex;gap:12px 34px;flex-wrap:wrap;border-bottom:1px solid var(--line);font-size:16px;font-weight:600}
+.pf-cats a{padding:0 0 14px;margin-bottom:-1px;color:#4E4756;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.pf-cats a:hover{color:var(--purple);border-color:var(--purple)}
+.pf-cats a span{margin-left:6px;font-weight:500;color:#A89FB1}
+.pf-cat{padding:64px 0;scroll-margin-top:110px}
+.pf-cat+.pf-cat{border-top:1px solid var(--line)}
+.pf-cat-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.pf-cat-head h2{margin:0;font-size:clamp(28px,3vw,40px)}
+.pf-cat-head span{font-size:15px;color:var(--muted)}
+.pf-spot{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center}
+.pf-spot.flip{flex-direction:row-reverse}
+.pf-spot-imgs{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pf-spot-imgs.one{grid-template-columns:minmax(0,1fr);flex:1 1 420px;max-width:520px}
+.pf-spot-imgs img{display:block;width:100%;height:auto;border-radius:14px}
+.pf-spot-text{flex:1 1 380px;min-width:0}
+.pf-kicker{margin:0;font-size:15px;font-weight:600;color:var(--pink)}
+.pf-spot-text h3{margin:10px 0 0;font-size:clamp(32px,3.4vw,46px);line-height:1.1}
+.pf-story{margin:16px 0 0;font-size:17px;line-height:1.7;color:#4E4756}
+.pf-links{display:flex;gap:12px 28px;flex-wrap:wrap;margin-top:24px;font-size:16px;font-weight:600}
+.pf-links a{color:var(--purple)}.pf-links a i{font-size:13px;margin-left:4px}
+.pf-links a:hover{color:var(--pink)}
+.pf-more-title{margin:64px 0 22px;font-size:18px;color:var(--muted);font-weight:600}
+.pf-wall{columns:4 220px;column-gap:24px}
+.pf-wall a{display:block;break-inside:avoid;margin-bottom:30px;color:var(--ink)}
+.pf-wall img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--line);transition:transform .4s var(--ease),box-shadow .3s}
+.pf-wall a:hover img{transform:translateY(-5px);box-shadow:0 0 0 2px var(--purple),0 14px 30px rgba(79,35,120,.14)}
+.pf-wall b{display:block;margin-top:10px;font-size:15px}
+.pf-wall small{display:block;font-size:13px;color:var(--muted)}
+
+/* Project tags: plain words split by slashes, no boxes (Dec 2026) */
+.project-tags,.brand-info .project-tags{gap:4px 0;align-items:baseline}
+.project-tags span,.brand-info .project-tags span{padding:0!important;border-radius:0!important;background:none!important;color:#4E4756!important;font-size:15px;font-weight:600}
+.project-tags span+span::before{content:"/";margin:0 12px;color:var(--purple);font-weight:500}
