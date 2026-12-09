@@ -118,6 +118,11 @@ $$('[data-filter-group]').forEach(g=>{
   });
 });
 
+// ---------- Video sound toggles ----------
+$$('[data-sound-toggle]').forEach(b=>{const v=b.parentElement.querySelector('video');if(!v)return;
+  b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});b.setAttribute('aria-pressed',!v.muted);
+    b.innerHTML=`<i aria-hidden="true" class="fa-solid fa-volume-${v.muted?'xmark':'high'}"></i><span>Turn sound ${v.muted?'on':'off'}</span>`})});
+
 // ---------- Nav dropdowns: mobile toggles ----------
 $$('.nav-dd').forEach(d=>{const b=$('.dd-toggle',d);if(!b)return;
   b.addEventListener('click',e=>{e.preventDefault();const o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});

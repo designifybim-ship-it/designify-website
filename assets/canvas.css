@@ -2176,3 +2176,85 @@ body{background-image:radial-gradient(rgba(157,44,255,.09) 1px,transparent 1.2px
   .dd-mega small,.dd-mega svg,.dd-promo{display:none}
   .tools .dd-mega>a b{font-weight:500}
 }
+
+/* Featured motion graphic (homepage) + square project video */
+.motion-feat{padding:96px 0}
+.mf-in{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:64px;align-items:center}
+.mf-video,.p-video{position:relative}
+.mf-video{margin:0}
+.mf-video video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(79,35,120,.18);background:#F7D6F1}
+.mf-kicker{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--purple)}
+.mf-copy>p:not(.mf-kicker){font-size:18px;line-height:1.7;color:#4E4756;max-width:46ch}
+.mf-sound{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:10px 14px;border:0;border-radius:10px;background:rgba(255,255,255,.94);color:var(--ink);font:600 14px Poppins,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(79,35,120,.18)}
+.mf-sound i{color:var(--purple)}
+.mf-sound:hover{color:var(--purple)}
+.p-video.square{max-width:560px}
+.p-video.square .mf-sound{bottom:52px}
+@media(max-width:860px){.mf-in{grid-template-columns:minmax(0,1fr);gap:36px}.motion-feat{padding:64px 0}}
+
+/* Mega menus v2: fuller panels, filled icons, animations */
+@media(min-width:981px){
+  .dd-mega{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 290px;gap:4px 12px;padding:20px 20px 0}
+  .tools .dd-mega>a{gap:14px;padding:14px!important}
+  .tools .dd-mega>a:hover{background:var(--lav)!important}
+  .dd-mega .ic{flex:none;width:30px;height:30px;overflow:visible}
+  .dd-mega .ic *{transform-box:fill-box;transform-origin:center}
+  .dd-feature{grid-column:3;grid-row:1 / span 3;display:flex;flex-direction:column;padding:6px 4px 14px 22px;border-left:1px solid var(--line)}
+  .dd-feature img{width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 0 0 1px var(--line);margin-bottom:12px}
+  .dd-fk{margin:0;font-size:12.5px;font-weight:600;color:var(--pink)}
+  .dd-feature b{margin-top:2px;font-size:17px;color:var(--ink)}
+  .dd-feature p:not(.dd-fk){flex:1;margin:4px 0 12px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .tools .dd-feature a.dd-promo-btn{display:block;padding:12px 16px!important;border-radius:10px!important;background:var(--purple)!important;color:#fff!important;font-weight:600;font-size:14.5px;text-align:center}
+  .tools .dd-feature a.dd-promo-btn:hover{background:var(--pink)!important}
+  .tools .dd-feature a.dd-promo-link{display:block;padding:8px 6px 0!important;color:var(--purple)!important;font-size:14px;font-weight:600;text-align:center}
+  .dd-popular{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:10px -20px 0;padding:16px 34px;border-top:1px solid var(--line);background:#FBF8FF;border-radius:0 0 18px 18px;font-size:14px}
+  .dd-popular span{font-weight:600;color:var(--muted)}
+  .tools .dd-popular a{padding:0!important;font-size:14px;font-weight:600;color:var(--ink)!important}
+  .tools .dd-popular a:hover{color:var(--purple)!important}
+
+  /* stagger in when the panel opens */
+  .dd-mega>*{opacity:0;transform:translateY(10px);transition:opacity .35s var(--ease),transform .45s var(--ease)}
+  .nav-dd:hover .dd-mega>*,.nav-dd:focus-within .dd-mega>*{opacity:1;transform:none}
+  .nav-dd:hover .dd-mega>:nth-child(2),.nav-dd:focus-within .dd-mega>:nth-child(2){transition-delay:.04s}
+  .nav-dd:hover .dd-mega>:nth-child(3),.nav-dd:focus-within .dd-mega>:nth-child(3){transition-delay:.08s}
+  .nav-dd:hover .dd-mega>:nth-child(4),.nav-dd:focus-within .dd-mega>:nth-child(4){transition-delay:.12s}
+  .nav-dd:hover .dd-mega>:nth-child(5),.nav-dd:focus-within .dd-mega>:nth-child(5){transition-delay:.16s}
+  .nav-dd:hover .dd-mega>:nth-child(6),.nav-dd:focus-within .dd-mega>:nth-child(6){transition-delay:.2s}
+  .nav-dd:hover .dd-mega>:nth-child(7),.nav-dd:focus-within .dd-mega>:nth-child(7){transition-delay:.12s}
+  .nav-dd:hover .dd-mega>:nth-child(8),.nav-dd:focus-within .dd-mega>:nth-child(8){transition-delay:.26s}
+
+  /* each icon has its own move: plays once as the panel opens, loops while hovered */
+  .nav-dd:hover .ic-spark .a,.dd-mega a:hover .ic-spark .a{animation:icTwinkle .9s var(--ease) .25s}
+  .nav-dd:hover .ic-spark .b,.dd-mega a:hover .ic-spark .b{animation:icTwinkle .9s var(--ease) .4s}
+  .nav-dd:hover .ic-card,.dd-mega a:hover .ic-card{animation:icFlip .9s var(--ease) .3s}
+  .nav-dd:hover .ic-screen .bar,.dd-mega a:hover .ic-screen .bar{transform-origin:left center;animation:icType 1s var(--ease) .3s}
+  .nav-dd:hover .ic-screen .bar2,.dd-mega a:hover .ic-screen .bar2{transform-origin:left center;animation:icType 1s var(--ease) .5s}
+  .nav-dd:hover .ic-cal .pg,.dd-mega a:hover .ic-cal .pg{transform-origin:center top;animation:icSwing 1s var(--ease) .35s}
+  .nav-dd:hover .ic-steps circle,.dd-mega a:hover .ic-steps circle{animation:icHop .7s var(--ease) both}
+  .nav-dd:hover .ic-steps .d1,.dd-mega a:hover .ic-steps .d1{animation-delay:.3s}
+  .nav-dd:hover .ic-steps .d2,.dd-mega a:hover .ic-steps .d2{animation-delay:.42s}
+  .nav-dd:hover .ic-steps .d3,.dd-mega a:hover .ic-steps .d3{animation-delay:.54s}
+  .nav-dd:hover .ic-box,.dd-mega a:hover .ic-box{animation:icDrop .9s var(--spring) .35s}
+  .nav-dd:hover .ic-grid rect,.dd-mega a:hover .ic-grid rect{animation:icPop .6s var(--spring) both}
+  .nav-dd:hover .ic-grid .g1{animation-delay:.25s}.nav-dd:hover .ic-grid .g2{animation-delay:.33s}.nav-dd:hover .ic-grid .g3{animation-delay:.41s}.nav-dd:hover .ic-grid .g4{animation-delay:.49s}
+  .nav-dd:hover .ic-browser .cur,.dd-mega a:hover .ic-browser .cur{animation:icClick 1.1s var(--ease) .3s}
+  .nav-dd:hover .ic-cookie,.dd-mega a:hover .ic-cookie{animation:icRoll 1s var(--ease) .35s}
+  .nav-dd:hover .ic-wrench,.dd-mega a:hover .ic-wrench{transform-origin:70% 30%;animation:icTurn .9s var(--ease) .4s}
+  .nav-dd:hover .ic-heart,.dd-mega a:hover .ic-heart{animation:icBeat 1s var(--ease) .45s}
+  .nav-dd:hover .ic-ticket,.dd-mega a:hover .ic-ticket{animation:icStamp .8s var(--spring) .5s}
+  .dd-mega a:hover .ic,.dd-mega a:hover .ic *{animation-iteration-count:infinite!important;animation-delay:0s!important}
+}
+@keyframes icTwinkle{0%,100%{transform:scale(1) rotate(0)}40%{transform:scale(1.35) rotate(45deg)}70%{transform:scale(.9) rotate(80deg)}}
+@keyframes icFlip{0%,100%{transform:perspective(60px) rotateY(0)}50%{transform:perspective(60px) rotateY(180deg)}}
+@keyframes icType{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+@keyframes icSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+@keyframes icHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+@keyframes icDrop{0%{transform:translateY(-8px);opacity:.3}60%{transform:translateY(1px);opacity:1}100%{transform:translateY(0)}}
+@keyframes icPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes icClick{0%,100%{transform:translate(0,0)}40%{transform:translate(-3px,-2px)}55%{transform:translate(-3px,-2px) scale(.8)}70%{transform:translate(-3px,-2px) scale(1)}}
+@keyframes icRoll{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(4px) rotate(140deg)}}
+@keyframes icTurn{0%,100%{transform:rotate(0)}35%{transform:rotate(-35deg)}65%{transform:rotate(12deg)}}
+@keyframes icBeat{0%,100%{transform:scale(1)}20%{transform:scale(1.22)}35%{transform:scale(.95)}50%{transform:scale(1.15)}}
+@keyframes icStamp{0%{transform:scale(1.5) rotate(-12deg);opacity:0}60%{transform:scale(.92) rotate(-12deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+@media(max-width:980px){.dd-mega .ic,.dd-feature,.dd-popular{display:none}}
+@media(prefers-reduced-motion:reduce){.dd-mega .ic,.dd-mega .ic *{animation:none!important}.dd-mega>*{transition:none!important}}
