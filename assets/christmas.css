@@ -158,3 +158,9 @@
   .xm-snow{display:none}
 }
 .xm-cta>.xm-orn{position:absolute}
+/* Ornaments hang from the light strands */
+.xm-hero>.xm-orn-top{top:-2px;z-index:2}
+.xm-cta{padding-top:0}
+.xm-cta>.xm-lights{margin:0 0 52px}
+.xm-cta>.xm-orn{top:38px}
+@media(max-width:980px){.xm-hero>.xm-orn-top{display:none}}

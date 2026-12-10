@@ -4,14 +4,13 @@
   const WA='https://wa.me/12462301679?text=';
 
   /* ---------- String lights ---------- */
-  const lights=document.querySelector('.xm-lights');
-  if(lights){
+  document.querySelectorAll('.xm-lights').forEach(lights=>{
     const cols=['#9D2CFF','#D21CF2','#6B7CFF','#E66BF7'];let h='';
     for(let i=0;i<44;i++){
       h+=`<svg viewBox="0 0 52 44" aria-hidden="true"><path d="M0 4Q26 24 52 4" fill="none" stroke="#C9BFD4" stroke-width="2"/><rect x="23" y="12" width="6" height="5" rx="1.2" fill="#9A8FB0"/><g class="xm-bulb" style="animation-delay:${(-(44-i)*0.12).toFixed(2)}s"><ellipse cx="26" cy="25" rx="5.5" ry="8" fill="${cols[i%4]}"/><ellipse cx="24.3" cy="22" rx="1.5" ry="2.8" fill="#fff" opacity=".6"/></g></svg>`;
     }
     lights.innerHTML=h;
-  }
+  });
 
   /* ---------- Snow ---------- */
   const snow=document.querySelector('.xm-snow');
