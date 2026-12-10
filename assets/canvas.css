@@ -2186,7 +2186,7 @@ body{background-image:radial-gradient(rgba(157,44,255,.09) 1px,transparent 1.2px
 .mf-kicker{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--purple)}
 .mf-copy>p:not(.mf-kicker){font-size:18px;line-height:1.7;color:#4E4756;max-width:46ch}
 .p-video.square{max-width:560px}
-.p-video.square @media(max-width:860px){.mf-in{grid-template-columns:minmax(0,1fr);gap:36px}.motion-feat{padding:64px 0}}
+@media(max-width:860px){.mf-in{grid-template-columns:minmax(0,1fr);gap:36px}.motion-feat{padding:64px 0}}
 
 /* Mega menus v2: fuller panels, filled icons, animations */
 @media(min-width:981px){
@@ -2280,3 +2280,28 @@ body{background-image:radial-gradient(rgba(157,44,255,.09) 1px,transparent 1.2px
 @media(max-width:560px){.vp-vol{display:none}.vp-time{font-size:12px}}
 .mf-video .vp{box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(79,35,120,.18)}
 .p-video .vp{box-shadow:0 0 0 1px var(--line),var(--shadow-sm)}
+
+/* Portfolio on phones (Dec 2026) */
+@media(max-width:700px){
+  .pf-cats{flex-wrap:nowrap;gap:24px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+  .pf-cats::-webkit-scrollbar{display:none}
+  .pf-cats a{flex:none}
+  .pf-cat{padding:44px 0}
+  .pf-cat-head{margin-bottom:22px}
+  .pf-spot{gap:24px}
+  .pf-spot-imgs{gap:10px}
+  .pf-more-title{margin:40px 0 16px;font-size:16px}
+  .pf-wall{columns:2;column-gap:14px}
+  .pf-wall a{margin-bottom:20px}
+  .pf-wall b{font-size:14px;margin-top:8px}
+  .pf-wall small{font-size:12px}
+  .pf-sites{gap:40px}
+  .pf-site img{margin-bottom:16px}
+  .pf-story{font-size:16px}
+}
+@media(max-width:700px){
+  .p-gallery,.p-gallery.two{columns:2;column-gap:12px}
+  .p-gallery.one{columns:1}
+  .p-gallery button{margin-bottom:12px}
+  .p-gallery .ab-img{border-radius:10px}
+}
