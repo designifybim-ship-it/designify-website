@@ -332,3 +332,8 @@ a.wc.site:hover{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--p),0 20p
 @media (hover:none){.shot .go{opacity:1;transform:none}}
 footer a[href^="mailto"],footer a[href^="tel"],.cgrid a[href^="mailto"],.cgrid a[href^="tel"]{color:inherit;text-decoration:none}
 footer a[href^="mailto"]:hover,footer a[href^="tel"]:hover{text-decoration:underline}
+/* pink ring spins slowly around Ariel */
+@keyframes ringspin{from{transform:rotate(-14deg)}to{transform:rotate(346deg)}}
+.hero .ring2,.ring2{display:none!important}
+.ring ellipse{transform-box:view-box;transform-origin:200px 150px;animation:draw 2.2s ease .3s both,ringspin 14s linear 2.5s infinite}
+@media (prefers-reduced-motion:reduce){.ring ellipse{animation:none}}
