@@ -415,3 +415,23 @@ section.pg.on .wave path{stroke-dasharray:none;animation:none}
 .card .sq{width:96px;right:14px;top:14px;filter:none;animation:drift 9s ease-in-out infinite}
 .rev .sq{width:90px;right:-4px;bottom:-4px;opacity:.6;animation:drift 10s ease-in-out infinite}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-4px,4px) rotate(-4deg)}}
+/* DESIGNIFY always fits the hero width */
+.stage{container-type:inline-size}
+.mega.one{font-size:min(18.4vw,230px);font-size:18.4cqw;left:0;right:0;white-space:nowrap}
+@media (max-width:700px){.mega.one{font-size:18.4cqw}}
+/* DESIGNIFY repeated behind Ariel, moving */
+.echo{position:absolute;left:-10%;right:-10%;z-index:0;font-weight:700;font-size:18.4cqw;line-height:.86;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;pointer-events:none;user-select:none}
+.echo .trk{display:inline-flex;animation:marq 60s linear infinite}
+.echo span{padding-right:.3em;background:linear-gradient(90deg,#9D2CFF,#D21CF2 50%,#4D8BFF);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.13}
+.echo.e1{top:calc(20% - .86em)}
+.echo.e2{top:calc(20% + .86em)}
+.echo.e2 .trk{animation-direction:reverse}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mega.one{z-index:1}
+/* moving line pattern behind Ariel */
+.lines{position:absolute;left:-8%;width:116%;top:30%;height:62%;z-index:0;overflow:visible;pointer-events:none}
+@media (max-width:700px){.lines{top:26%;height:58%}}
+@media (prefers-reduced-motion:reduce){.echo .trk{animation:none}}
+/* stretch the repeated words and lines across the full screen width */
+.echo{left:calc(50% - 50vw);right:calc(50% - 50vw)}
+.lines{left:calc(50% - 50vw);width:100vw}
