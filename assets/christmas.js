@@ -113,7 +113,7 @@
       if(!reduce)for(let i=0;i<18;i++)conf+=`<span style="left:${4+((i*37)%92)}%;width:${i%3?8:12}px;height:${i%3?14:8}px;background:${cs[i%4]};animation-delay:${(i*0.05).toFixed(2)}s;--rot:${(i*47)%360}deg"></span>`;
       h+=`<div class="adv-conf" aria-hidden="true">${conf}</div><div class="adv-burst" style="background:${col}">${day}</div><p class="adv-kind" style="color:${col}">${kind}</p><h3 id="adv-title">${esc(t)}</h3><p class="adv-body">${esc(body)}</p>
       <p style="margin:22px 0 0;font-size:13px;font-weight:600;color:#6F6877">Your code</p><p class="adv-coupon">${code}</p>
-      <div class="adv-dbtns"><button type="button" class="btn btn-primary adv-copybtn">Copy code</button><a class="btn btn-line" href="${claim(code)}" target="_blank" rel="noopener"><i aria-hidden="true" class="fa-brands fa-whatsapp"></i> Claim it on WhatsApp</a></div>
+      <div class="adv-dbtns"><button type="button" class="btn btn-primary adv-copybtn">Copy code</button><a class="btn btn-line" href="${claim(code)}" target="_blank" rel="noopener"><img class="soc-inline" src="/assets/icons/social/whatsapp-purple.webp" alt="" aria-hidden="true">Claim it on WhatsApp</a></div>
       <p class="adv-fine">Send the code with your booking message. Valid on bookings until December 31, one use per customer.</p>`;
     }
     dlg.innerHTML=h;modal.hidden=false;document.body.style.overflow='hidden';

@@ -2316,3 +2316,12 @@ body{background-image:radial-gradient(rgba(157,44,255,.09) 1px,transparent 1.2px
 .whatsapp-contact:hover .wa-ic:has(>.soc3d){background:none!important;filter:brightness(1.06)}
 .wa-ic:has(>.soc3d){display:block!important;width:100%!important;height:100%!important}
 .whatsapp-contact .wa-ic>.soc3d{display:block!important;width:100%!important;height:100%!important;border-radius:50%}
+.soc-inline{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.38em;margin-right:.45em;flex:none;border-radius:50%;pointer-events:none}
+.soc-inline.on-dark{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.btn .soc-inline{width:1.6em;height:1.6em;margin-right:.2em}
+img.soc-inline,.footgrid img.soc-inline{width:1.45em!important;height:1.45em!important;max-width:none;display:inline-block!important}
+.footgrid li:has(>.soc-inline),.footgrid li:has(>a>.soc-inline){position:relative;padding-left:34px;line-height:1.6}
+.footgrid li>.soc-inline,.footgrid li>a>.soc-inline{position:absolute;left:0;top:0;width:24px!important;height:24px!important;margin:0}
+.footgrid li:has(>a>.soc-inline){padding-left:0}
+.footgrid li>a:has(>.soc-inline){display:inline-block;padding-left:34px}
+.footgrid li>a:has(>.soc-inline)::after{left:34px;width:calc(100% - 34px)}
