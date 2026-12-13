@@ -314,7 +314,7 @@ img{height:auto}
 .mega span,.ph h1 span{padding:.04em .06em .18em;margin:-.04em -.06em -.12em}
 .g{padding:0 .06em .12em;margin:0 -.06em -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .mega{letter-spacing:-.035em}
-.ph h1,.ad h2{letter-spacing:-.03em}
+.ph h1,.ad h2{letter-spacing:-.035em}
 .pkg .price,.sum .tot{letter-spacing:-.02em}
 /* starting-at prices in black */
 .pr b,.wc .pr b{color:var(--ink)}
@@ -337,14 +337,23 @@ footer a[href^="mailto"]:hover,footer a[href^="tel"]:hover{text-decoration:under
 .hero .ring2,.ring2{display:none!important}
 .ring ellipse{transform-box:view-box;transform-origin:200px 150px;animation:draw 2.2s ease .3s both,ringspin 14s linear 2.5s infinite}
 @media (prefers-reduced-motion:reduce){.ring ellipse{animation:none}}
-/* brand pattern behind the hero sections */
-.hero,.ph{isolation:isolate}
-.hero::before,.ph::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M18 12v12M12 18h12' stroke='%239D2CFF' stroke-width='2.6' stroke-linecap='round' opacity='.5'/%3E%3Ccircle cx='54' cy='54' r='2.6' fill='%23D21CF2' opacity='.45'/%3E%3Ccircle cx='54' cy='18' r='1.6' fill='%234D8BFF' opacity='.45'/%3E%3Ccircle cx='18' cy='54' r='1.6' fill='%239D2CFF' opacity='.35'/%3E%3C/svg%3E");
- background-size:72px 72px;
- -webkit-mask-image:radial-gradient(120% 90% at 50% 40%,#000 30%,rgba(0,0,0,.35) 75%,transparent 100%);mask-image:radial-gradient(120% 90% at 50% 40%,#000 30%,rgba(0,0,0,.35) 75%,transparent 100%);
- animation:patdrift 40s linear infinite}
-@keyframes patdrift{to{background-position:72px 72px}}
-@media (prefers-reduced-motion:reduce){.hero::before,.ph::before{animation:none}}
-@media (max-width:700px){.hero::before,.ph::before{background-size:56px 56px}}
-.hero::before,.ph::before{opacity:.38}
+/* one button shape everywhere; only "Let's Build Your Brand" stays fully rounded */
+.cta,.btn,.ad .btn{border-radius:14px}
+.cta.lbyb{border-radius:999px}
+.cta.lbyb + .btn{border-radius:999px}
+/* tighter stacked headline lines (room kept so letters never clip) */
+.ph h1 span{line-height:.86;padding:.3em .06em .32em;margin:-.3em -.06em -.32em}
+.mega span{line-height:.84;padding:.3em .06em .32em;margin:-.3em -.06em -.32em}
+.ad h2{line-height:.92}
+/* in lists, only the hovered row's icon moves */
+.wc:hover .cl .tile,.card:hover .cl .tile{transform:none}
+.cl li:hover .tile{transform:rotate(-10deg) scale(1.12)}
+.cl li .tile{transition:transform .3s}
+/* hero shapes move: ring spins, wave flows */
+section.pg.on .ring ellipse{stroke-dasharray:none;transform-box:view-box;transform-origin:200px 150px;animation:ringspin 9s linear infinite}
+@keyframes ringpulse{0%,100%{stroke-width:14}50%{stroke-width:18}}
+section.pg.on .wave path{stroke-dasharray:none;animation:none}
+@media (prefers-reduced-motion:reduce){section.pg.on .ring ellipse{animation:none}}
+/* squiggles sit fully inside their cards */
+.card .sq{right:20px;top:20px;width:84px;overflow:visible}
+@media (max-width:700px){.card .sq{width:70px;right:16px;top:16px}}
