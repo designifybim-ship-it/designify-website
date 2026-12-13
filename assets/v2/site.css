@@ -310,3 +310,25 @@ img{height:auto}
 .it span{display:block;max-width:34ch;margin:0 auto;font-weight:400}
 /* ad buttons share one shape */
 .ad .btn{border-radius:999px}
+/* no clipped letters on gradient text, less cramped big type */
+.mega span,.ph h1 span{padding:.04em .06em .18em;margin:-.04em -.06em -.12em}
+.g{padding:0 .06em .12em;margin:0 -.06em -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mega{letter-spacing:-.035em}
+.ph h1,.ad h2{letter-spacing:-.03em}
+.pkg .price,.sum .tot{letter-spacing:-.02em}
+/* starting-at prices in black */
+.pr b,.wc .pr b{color:var(--ink)}
+/* big display type: medium-bold, not black */
+.mega,.ph h1,.ad h2,.intro h2,.phead h2,.grp .lead h2,.bigword{font-weight:600!important}
+h1,h2{font-weight:600}
+/* clickable cards */
+a.shot,a.wc.site{display:block;color:inherit;text-decoration:none;cursor:pointer}
+a.wc.site{transition:transform .25s,box-shadow .25s}
+a.wc.site:hover{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--p),0 20px 40px rgba(157,44,255,.16)}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;color:var(--p);font-size:15px}
+.go::after{content:"";width:8px;height:8px;border-top:2.5px solid currentColor;border-right:2.5px solid currentColor;transform:rotate(45deg)}
+.shot .go{position:absolute;top:16px;right:16px;margin:0;padding:8px 14px;border-radius:12px;background:#fff;font-size:13px;opacity:0;transform:translateY(-6px);transition:.25s}
+.shot:hover .go,.shot:focus-visible .go{opacity:1;transform:none}
+@media (hover:none){.shot .go{opacity:1;transform:none}}
+footer a[href^="mailto"],footer a[href^="tel"],.cgrid a[href^="mailto"],.cgrid a[href^="tel"]{color:inherit;text-decoration:none}
+footer a[href^="mailto"]:hover,footer a[href^="tel"]:hover{text-decoration:underline}
