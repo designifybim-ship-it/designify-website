@@ -2305,3 +2305,14 @@ body{background-image:radial-gradient(rgba(157,44,255,.09) 1px,transparent 1.2px
   .p-gallery button{margin-bottom:12px}
   .p-gallery .ab-img{border-radius:10px}
 }
+
+/* 3D icon tiles and social circles (Dec 2026) */
+.tile3d{display:block;width:100%;height:auto;max-width:none;filter:drop-shadow(0 6px 10px rgba(122,31,224,.28));pointer-events:none;user-select:none}
+:is(.ic,.iconbox,.svc-ic,.package-icon,.package-mini-icon,.news-ic,.custom-option-icon,.step-dot,.spin-tab-ic):has(>.tile3d){background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;overflow:visible!important;color:inherit}
+.step-dot:has(>.tile3d){width:56px;height:56px}
+.soc3d{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.social-links a:has(>.soc3d),.top-socials a:has(>.soc3d),.wa-ic:has(>.soc3d){background:none!important;border:0!important;border-radius:50%!important;padding:0!important;box-shadow:0 6px 14px rgba(122,31,224,.22)}
+.social-links a:has(>.soc3d):hover{background:none!important}
+.whatsapp-contact:hover .wa-ic:has(>.soc3d){background:none!important;filter:brightness(1.06)}
+.wa-ic:has(>.soc3d){display:block!important;width:100%!important;height:100%!important}
+.whatsapp-contact .wa-ic>.soc3d{display:block!important;width:100%!important;height:100%!important;border-radius:50%}

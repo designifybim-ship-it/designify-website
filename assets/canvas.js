@@ -408,7 +408,7 @@ if(!promoLive)$$('[data-promo]').forEach(el=>el.remove());
 
   // floating button
   const tab=document.createElement('button');tab.type='button';tab.className='spin-tab';
-  tab.innerHTML='<span class="spin-tab-ic" aria-hidden="true"><i class="fa-solid fa-gift"></i></span><span class="spin-tab-t">Spin to win</span>';
+  tab.innerHTML='<span class="spin-tab-ic" aria-hidden="true"><img class="tile3d" src="/assets/icons/tiles/gift-gradient.webp" alt=""></span><span class="spin-tab-t">Spin to win</span>';
   tab.setAttribute('aria-haspopup','dialog');document.body.appendChild(tab);
 
   // the wheel (drawn as SVG)
