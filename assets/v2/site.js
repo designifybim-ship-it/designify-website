@@ -1,0 +1,140 @@
+(()=>{
+const $=id=>document.getElementById(id)||document.createElement('div');
+const sessionGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},sessionSet=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
+const num=t=>+String(t).replace(/[^0-9.]/g,'');
+let cur='BBD',rates={BBD:1,USD:.5,CAD:.68,GBP:.39,EUR:.46};
+try{cur=localStorage.getItem('dfy-cur')||'BBD'}catch(e){}
+const sym={BBD:'$',USD:'US$',CAD:'C$',GBP:'£',EUR:'€'};
+const fmt=n=>{const v=n*rates[cur];return (cur==='BBD'?'$':sym[cur])+Math.round(v).toLocaleString('en-US')+(cur==='BBD'?' BBD':'')};
+function applyCur(){document.querySelectorAll('[data-bbd]').forEach(el=>el.textContent=fmt(+el.dataset.bbd));document.querySelectorAll('.cur button').forEach(b=>b.classList.toggle('on',b.dataset.c===cur))}
+document.querySelectorAll('.cur').forEach(box=>{box.innerHTML='<span>Show prices in</span>'+Object.keys(sym).map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('dfy-cur',cur)}catch(x){}applyCur()})});
+if(document.querySelector('.cur'))fetch('https://api.frankfurter.dev/v2/rates?base=usd&quotes=cad,gbp,eur').then(r=>r.json()).then(d=>{const q=d.rates||(Array.isArray(d)?Object.fromEntries(d.map(x=>[x.quote,x.rate])):{});['CAD','GBP','EUR'].forEach(k=>{const v=q[k]||q[k.toLowerCase()];if(v)rates[k]=v*.5});applyCur()}).catch(()=>{});
+
+const SQ=['<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 10 C 60 30, 30 60, 70 70 S 110 110, 100 118" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="10" stroke-linecap="round"/></svg>',
+ '<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24 M62 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24 M94 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="8" stroke-linecap="round"/></svg>',
+ '<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><circle cx="80" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="10"/><circle cx="34" cy="88" r="10" fill="rgba(255,255,255,.75)"/></svg>'];
+window.SQ=SQ;
+const groups=[
+ ['palette','g','Brand & Design','Logos, brand identity, flyers and social graphics that make you easy to recognise.','k1'],
+ ['address-card','p','Business Essentials','Business cards, menus, price lists, decks and mockups that look as good as the rest.','k2'],
+ ['desktop','b','Web & Digital','Websites, Wix and Shopify builds, booking setup, motion graphics and dashboards.','k3'],
+ ['calendar-days','g','Content & Social','Content calendars, page setup, page management and campaign planning.','k4']];
+$('homeCards').innerHTML=groups.map((g,i)=>`<a class="card ${g[4]}" href="services">${SQ[i%3]}<img class="tile" src="assets/v2/img/t/${g[0]}-${g[1]}.webp" alt=""><h3>${g[2].replace(' & ',' &amp;<br>')}</h3><p>${g[3]}</p><span class="more">Explore →</span></a>`).join('');
+
+
+const T=(n,c)=>`<img class="tile" src="assets/v2/img/t/${n}-${c}.webp" alt="">`;
+const C=['g','b','p'];
+const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9D2CFF" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const PG={g:'linear-gradient(110deg,#9D2CFF 0%,#D21CF2 52%,#6B7CFF 100%)',b:'linear-gradient(135deg,#4F9BFF 0%,#2E6BFF 100%)',p:'linear-gradient(135deg,#E64BFA 0%,#C112E6 100%)'};
+const PC={g:'#9D2CFF',b:'#2E6BFF',p:'#C916EE'};
+const pk=[['bolt','g','#9C3BEC','Flexible Start','Spark Essentials','For startups and small businesses that want reliable support without a big commitment.',['4 Design Requests per Month','2 Revision Rounds','1 Active Request at a Time','Standard Brand Kit','3–5 Business Day Turnaround','Standard Request Queue'],'$150',0],
+ ['chart-line','b','#667BE2','Growing Brand','Elevate Plus','For growing businesses that need fresh designs every month.',['10 Design Requests per Month','4 Revision Rounds','2 Active Requests at a Time','Enhanced Brand Kit','2–3 Business Day Turnaround','Priority Request Queue'],'$300',0],
+ ['crown','p','#B118D7','Premium Support','Signature Elite','For established brands that need more requests and the fastest turnaround.',['20 Design Requests per Month','6 Revision Rounds','4 Active Requests at a Time','Full Brand Support','1–2 Business Day Turnaround','VIP Priority Queue'],'$500',1]];
+const gt=g=>`background:${g};-webkit-background-clip:text;background-clip:text;color:transparent`;
+document.querySelectorAll('.pkgs').forEach(el=>el.innerHTML=pk.map(p=>{const G=PG[p[1]];return `<div class="pkg rv${p[8]?' best':''}" style="--pc:${PC[p[1]]};--pg:${G}">${p[8]?'<span class="tab">Most support</span>':''}${T(p[0],p[1])}<p class="tier"><span style="${gt(G)}">${p[3]}</span></p><h3>${p[4]}</h3><p class="d">${p[5]}</p><ul>${p[6].map(f=>`<li><i style="background:${G}"></i>${f}</li>`).join('')}</ul><span class="from">Starting at</span><span class="price"><span style="${gt(G)}" data-bbd="${num(p[7])}">${p[7]} BBD</span></span><a class="btn" href="contact" style="background:${G}">Get Started</a></div>`}).join(''));
+const rv=[['Dé Patisserie 246','Online local bakery','Honestly, your work has elevated my business’s online presence to a high standard. Before, my logo and posters looked the same. With your creativity and eye for detail, you created a brand for me that is set apart from my competition.'],
+ ['Unique Waffle Bites','Waffle and dessert brand','I absolutely loved the branding Designify created for my business! Everything came together beautifully, and I especially loved the loyalty cards. The waffle tacos idea you gave me for Truck Up 2026 was genius.'],
+ ['Supremo Glass','Home and commercial services','Exceptional service from start to finish! From the logo and business cards to the social media revamp, everything was done with a professional touch and great attention to detail.'],
+ ['Rashon Crichlow','Insurance advisor','The service was professional and speedy, and they took the time to truly understand my needs before getting started. Communication was excellent, and I was very pleased with the final result.'],
+ ['Crave & Co.','Food business','I absolutely loved the work Designify did for Crave & Co. Unfortunately, we eventually had to close the business, but I’ll always appreciate the impact the designs had while we were operating.']];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.querySelectorAll('[data-revs]').forEach(el=>{const n=+el.dataset.revs;el.innerHTML=rv.slice(0,n).map(r=>`<div class="rev"><div class="stars" aria-label="5 stars">${star.repeat(5)}</div><q>${esc(r[2])}</q><div class="who"><span class="ini">${r[0][0]}</span><div><b>${esc(r[0])}</b><small>${r[1]}</small></div></div></div>`).join('')});
+const st=[['paper-plane','Send your enquiry','Tell me what you need, your goals, timeline and budget.'],['file-signature','Scope and quote','I confirm the deliverables, timing, revisions and price.'],['handshake','Contract and deposit','You sign the agreement and pay the deposit to book your spot.'],['pen-nib','Design and revisions','I design, share drafts and make your included revisions.'],['rocket','Final delivery','Once the balance is paid, you get your final files.']];
+document.querySelectorAll('.steps').forEach(el=>el.innerHTML=st.map((x,i)=>`<div class="step">${T(x[0],C[i%3])}<small>Step ${i+1}</small><b>${x[1]}</b><p>${x[2]}</p></div>`).join(''));
+const sg=[['palette','g','Brand & Design','Branding and everyday graphics that make your business easy to recognise and remember.',[['pen-nib','Logo creation and refresh','Original logo concepts, refined into polished final files.'],['layer-group','Brand identity','Your logo, colours, fonts and simple guidelines, so everything matches.'],['file-image','Flyer and promotional design','Flyers, launch graphics and event ads that get your offer noticed.'],['mobile-screen-button','Social media graphics','On-brand posts and templates that keep your page looking consistent.']]],
+ ['address-card','p','Business Essentials','Cards, menus and documents that make the practical side of your business look as good as the rest.',[['address-card','Business cards and stationery','Business cards, letterheads and branded documents.'],['list','Menus and price lists','Menus and price lists that are easy to read and easy to choose from.'],['chart-pie','Presentations and publications','Pitch decks, company profiles and reports that are clear and engaging.'],['box','Mockup design','Realistic mockups that show how your idea will look before it’s made.']]],
+ ['desktop','b','Web & Digital','Websites, digital graphics and booking tools that help your business look good and run better online.',[['images','Digital and website graphics','Banners, hero images and digital graphics for your site and campaigns.'],['laptop','Website creation and setup','From a one-page site to a full custom website, plus Wix and Shopify builds.'],['gears','Digital business setup','Acuity, Fresha, Square and form setup that makes booking with you easy.'],['film','Motion and animated graphics','Animated posts and promos that add movement to your content.'],['chart-line','Business dashboards','Sales, bookings, stock or social stats in one simple view.']]],
+ ['calendar-days','g','Content & Social','Planning and page support to keep your socials active, organised and on-brand.',[['calendar-days','Content calendar planning','A monthly plan of what to post and when, so you never have to guess.'],['hashtag','Social media page setup','Your pages set up with branded visuals, links and the right details.'],['clipboard-check','Page management and support','Posting, profile updates and page upkeep (messages and comments not included).'],['bullhorn','Campaign planning','Planning for launches, promotions and seasonal campaigns.'],['images','Social media graphic packs','Bundles of matching posts for when you need several at once.']]]];
+const bgs=['var(--c1)','var(--c2)','var(--c3)','var(--lav)'];
+$('svcGroups').innerHTML=sg.map((g,gi)=>`<div class="grp"><div class="lead">${T(g[0],g[1])}<h2>${g[2].replace('&','&amp;')}</h2><p>${g[3]}</p><a class="btn line" href="pricing">See prices</a></div><div class="g2">${g[4].map((x,i)=>`<div class="it" style="background:${bgs[gi]}">${T(x[0],C[(i+gi)%3])}<div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div></div>`).join('');
+const pr=[['Branding','pen-nib','Logo Creation','A custom logo designed around your business, refined with you and delivered as PNG, PDF and SVG files.','$50'],['Branding','layer-group','Brand Identity Kit','Your full logo system, colour palette and fonts, plus a short brand guide so everything stays consistent.','$350'],
+ ['Marketing & Social','file-image','Flyer Design','An eye-catching flyer for print or online that makes your offer clear and keeps it on-brand.','$75'],['Marketing & Social','mobile-screen-button','Social Media Post','One branded social media post or promo graphic that gets your message across at a glance.','$65'],
+ ['Marketing & Social','images','Social Media Graphic Pack','A set of 5 matching branded social posts, for less than buying them one at a time.','$300','5-post pack from'],['Marketing & Social','film','Motion Graphic','A simple animated post or promo graphic that adds movement and catches the eye in a busy feed.','$100'],
+ ['Business Essentials','address-card','Business Card Design','A front and back business card design that matches your brand, with print-ready files included.','$80'],['Business Essentials','list','Menu / Price List','A clear menu or price list that’s easy to read and makes it simple for customers to choose.','$150'],
+ ['Business Essentials','chart-pie','Presentation Design','A branded presentation of up to 10 slides, laid out so your information is clear and engaging.','$350'],['Business Essentials','box','Mockup Design','A realistic mockup of your product, packaging, apparel or idea, so you can show it off professionally.','$75'],
+ ['Web & Digital','images','Website / Digital Graphics','Banners, hero images and web ads for your existing website or your next online campaign.','$160'],['Web & Digital','desktop','Standard Website Design','A mobile-ready one-page site or 4 sections: Home, About, Contact and one of your choice.','$450'],
+ ['Web & Digital','laptop','Wix Website Design & Setup','A Wix website that works on every screen, with your content, contact forms and launch setup done.','$700'],['Web & Digital','store','Shopify Store Design & Setup','A branded Shopify store with your products, collections and menus set up and ready to sell.','$500'],
+ ['Web & Digital','gem','Premium Website Design','Up to 8 custom pages with booking forms, a gallery or blog, SEO basics and 30 days of support.','$1,200'],['Web & Digital','calendar-days','Booking Platform Setup','Acuity, Fresha, Square or a similar booking system set up with your services, hours and details.','$200'],
+ ['Web & Digital','chart-line','Business Dashboard Setup','One clear dashboard for your sales, bookings or social stats, with simple charts and a walkthrough.','$400'],
+ ['Content & Support','calendar-days','Content Calendar Planning','A full month of post ideas, themes and dates planned for you, so you always know what to share.','$100'],['Content & Support','hashtag','Social Media Page Setup','Your business page set up with branded visuals, links and the details customers look for first.','$100'],
+ ['Content & Support','clipboard-check','Page Management & Support','Monthly posting, profile updates and page upkeep. Replying to messages and comments isn’t included.','$250'],['Content & Support','bullhorn','Campaign Planning','A clear content plan for a launch, promotion or seasonal campaign, with the designs you’ll need.','$125']];
+const cats=['All',...new Set(pr.map(p=>p[0]))];
+const pgrid=$('pgrid'),pch=$('pchips');
+function drawP(c){pgrid.innerHTML=pr.filter(p=>c==='All'||p[0]===c).map((p,i)=>`<div class="wc">${T(p[1],C[i%3])}<span class="cat">${p[0].replace('&','&amp;')}</span><h3>${p[2].replace('&','&amp;')}</h3><p>${p[3]}</p><div class="pr"><small>${p[5]||'Starting at'}</small><b data-bbd="${num(p[4])}">${p[4]} BBD</b></div></div>`).join('');
+ pch.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));applyCur();}
+pch.innerHTML=cats.map(c=>`<button type="button" class="chip" data-c="${c}">${c.replace('&','&amp;')} <span style="opacity:.7">${c==='All'?pr.length:pr.filter(p=>p[0]===c).length}</span></button>`).join('');
+pch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)drawP(b.dataset.c)});drawP('All');
+const sites=[['outram-web','Outram Concrete','Live site · outramsolutions.com','A booking site where customers check delivery prices for their parish and book a mixer any time, plus a private dashboard for the owner.'],
+ ['patisserie-web','De Patisserie','Live site · de-patisserie-246.vercel.app','A menu and ordering site with Saturday Treats, the full cake menu, a gallery and custom orders, in the same pink bakery world as the brand.'],
+ ['doughzy','Doughzy','Concept site','A made-up dessert shop showing a full brand rollout online: flavour pages, a bundle deal, a gift box and a stamp-card rewards programme.']];
+$('sites').innerHTML=sites.map(x=>`<div class="wc" style="padding:0;overflow:hidden"><img src="assets/v2/img/w/${x[0]}.webp" alt="${x[1]} website" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover"><div style="padding:22px"><span class="cat">${x[2]}</span><h3>${x[1]}</h3><p>${x[3]}</p></div></div>`).join('');
+const work=[['patisserie','De Patisserie','Food & Hospitality','Logo, flyers and website'],['epic','Epic Eats','Food & Hospitality','4 designs and website'],['crumbles','Crumbles & Cookies','Food & Hospitality','12 designs and motion'],['waffle','Unique Waffle Bites','Food & Hospitality','4 designs'],['crave','Crave & Co','Food & Hospitality','8 designs'],['cravebox','Crave Box','Food & Hospitality','2 designs'],['shenika',"Shenika's Sweet Treats",'Food & Hospitality','1 design'],
+ ['outram','Outram Concrete','Services & Automotive','32 designs and website'],['supremo','Supremo Glass','Services & Automotive','Logo, cards and socials'],['apex','Apex Car Rentals','Services & Automotive','2 designs'],
+ ['luxe','LUXE BY HER','Beauty & Lifestyle','Brand identity'],['tre','TRE Hair','Beauty & Lifestyle','6 designs'],['bri','Sugared by Bri','Beauty & Lifestyle','1 design'],['nova','Nova Lounge','Beauty & Lifestyle','1 design'],
+ ['pier','Pier Pressure','Events & Entertainment','Event flyer']];
+const wcats=['All',...new Set(work.map(w=>w[2]))],wg=$('wgrid'),wch=$('wchips');
+function drawW(c){wg.innerHTML=work.filter(w=>c==='All'||w[2]===c).map(w=>`<figure class="shot" style="margin:0"><img src="assets/v2/img/w/${w[0]}.webp" alt="${w[1]} design" loading="lazy"><figcaption><b>${w[1]}</b><small>${w[3]}</small></figcaption></figure>`).join('');wch.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));}
+wch.innerHTML=wcats.map(c=>`<button type="button" class="chip" data-c="${c}">${c.replace('&','&amp;')}</button>`).join('');
+wch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)drawW(b.dataset.c)});drawW('All');
+const needs=[['layer-group','Brand identity'],['file-image','Marketing design'],['address-card','Business collateral'],['mobile-screen-button','Social media graphics'],['box','Packaging and mockups'],['laptop','Website setup'],['gears','Digital business setup'],['chart-line','Business dashboards'],['film','Motion graphics'],['calendar-days','Content calendar'],['hashtag','Page setup'],['clipboard-check','Page management'],['bullhorn','Campaign planning']];
+$('needs').innerHTML=needs.map((n,i)=>`<label><input type="checkbox" name="need" value="${n[1]}"><img src="assets/v2/img/t/${n[0]}-${C[i%3]}.webp" alt="">${n[1]}</label>`).join('');
+const kinds=[['pen-nib','One-off project'],['calendar-days','Monthly design support'],['cube','Custom package'],['comment-dots','Not sure yet']];
+$('kind').innerHTML=kinds.map((n,i)=>`<label><input type="radio" name="kind" value="${n[1]}"${i?'':' checked'}><img src="assets/v2/img/t/${n[0]}-${C[i%3]}.webp" alt="">${n[1]}</label>`).join('');
+
+const cs=[['layer-group','Brand & Business','Brand Identity Support','Ongoing help keeping everything you put out on-brand.',200,'month'],
+ ['address-card','Brand & Business','Business Collateral','Cards, menus, price lists, loyalty cards and other printed pieces.',45,'item',1],
+ ['box','Brand & Business','Mockup Design','Realistic mockups of products, packaging and more.',50,'mockup',1],
+ ['file-image','Marketing & Social','Flyer & Marketing Design','Flyers, offers, launch and event graphics.',55,'design',1],
+ ['mobile-screen-button','Marketing & Social','Social Media Posts','Branded posts for launches, offers and everyday content.',35,'post',4],
+ ['film','Marketing & Social','Motion Graphics','Simple animated posts and promos.',75,'animation',1],
+ ['images','Digital Support','Website / Digital Graphics','Banners, ads and visual updates for your website.',65,'graphic',1],
+ ['gears','Digital Support','Digital Business Support','Help with forms, booking tools and online setup.',150,'month'],
+ ['calendar-days','Content & Campaign','Content Calendar Planning','A monthly plan of what to post and when.',100,'month'],
+ ['clipboard-check','Content & Campaign','Page Management & Support','Posting and page upkeep. Messages and comments are not included.',250,'month'],
+ ['bullhorn','Content & Campaign','Campaign Planning','Planning for launches, promotions and seasonal campaigns.',125,'month']];
+const sel=cs.map(c=>({on:false,q:c[6]||1}));
+const svcs=$('svcs'),money=n=>'$'+Math.round(n).toLocaleString('en-US');
+svcs.innerHTML=cs.map((c,i)=>`<div class="sv" data-i="${i}" role="checkbox" aria-checked="false" tabindex="0"><span class="tick"></span><div class="top2">${T(c[0],C[i%3])}<div><span class="cat">${c[1].replace('&','&amp;')}</span><b style="display:block">${c[2].replace('&','&amp;')}</b></div></div><p>${c[3]}</p><span class="rate">+$${c[4]} BBD / ${c[5]}</span>${c[5]==='month'?'':`<div class="qty"><span>Per month</span><button type="button" data-d="-1" aria-label="Fewer">−</button><output>${c[6]}</output><button type="button" data-d="1" aria-label="More">+</button></div>`}</div>`).join('');
+function calc(){let sub=0,units=0;const li=[];
+ cs.forEach((c,i)=>{if(!sel[i].on)return;const q=c[5]==='month'?1:sel[i].q;const v=c[4]*q;sub+=v;units+=q;li.push(`<li><span>${c[2].replace('&','&amp;')}${c[5]==='month'?'':' × '+q}</span><b>${money(v)}</b></li>`)});
+ const save=units>=5?sub*.1:0;
+ $('sumList').innerHTML=li.join('')||'<li class="empty">Pick a service to start</li>';
+ $('units').textContent=units+' / 12';$('ubar').style.width=Math.min(100,units/12*100)+'%';
+ $('save').textContent=save?'−'+money(save):'$0 (5+ units for 10%)';
+ $('tot').dataset.bbd=sub-save;$('tot').textContent=fmt(sub-save);
+ $('warn').classList.toggle('show',units>12);sessionSet('dfy-mix',li.length?cs.filter((c,i)=>sel[i].on).map(c=>c[2]+(c[5]==='month'?'':' x '+sel[cs.indexOf(c)].q)).join(', ')+' | '+fmt(sub-save)+' / month':'');
+ svcs.querySelectorAll('.sv').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('on',sel[i].on);el.setAttribute('aria-checked',sel[i].on);const o=el.querySelector('output');if(o)o.textContent=sel[i].q});}
+svcs.addEventListener('click',e=>{const card=e.target.closest('.sv');if(!card)return;const i=+card.dataset.i;const b=e.target.closest('button');
+ if(b){sel[i].q=Math.max(1,Math.min(12,sel[i].q+ +b.dataset.d));}else{sel[i].on=!sel[i].on}calc()});
+svcs.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('sv')){e.preventDefault();e.target.click()}});
+calc();
+$('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('ok'),btn=f.querySelector('button[type=submit]');
+ const needs=[...f.querySelectorAll('input[name=need]:checked')].map(i=>i.value);
+ if(!needs.length){ok.textContent='Pick at least one service so I know what you need.';ok.classList.add('show');f.querySelector('#needs input').focus();return}
+ if(!f.reportValidity())return;
+ const fd=new FormData();fd.append('_subject','New project request: '+($('f-biz').value||$('f-name').value));fd.append('_captcha','false');fd.append('_template','table');
+ fd.append('name',$('f-name').value);fd.append('business',$('f-biz').value||'Not given');fd.append('email',$('f-mail').value);fd.append('phone_whatsapp',$('f-tel').value||'Not given');
+ fd.append('services',needs.join(', '));fd.append('type',(f.querySelector('input[name=kind]:checked')||{}).value||'');fd.append('budget',$('f-bud').value);fd.append('start_date',$('f-date').value||'Not given');fd.append('details',$('f-msg').value);
+ const pk=sessionGet('dfy-mix');if(pk)fd.append('custom_package',pk);
+ btn.disabled=true;btn.textContent='Sending...';
+ fetch('https://formsubmit.co/ajax/designifybim@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(r=>r.json()).then(()=>{ok.textContent="Thank you! Your request is in. I'll get back to you within 1 to 2 business days.";ok.classList.add('show');f.reset();btn.textContent='Request Sent'})
+ .catch(()=>{ok.textContent='That did not send. Please message me on WhatsApp at +1 (246) 230-1679 or email designifybim@gmail.com.';ok.classList.add('show');btn.disabled=false;btn.textContent='Send Project Request'});});
+
+applyCur();
+// nav state + menu
+const here=location.pathname.replace(/\/$/,'').split('/').pop()||'home';
+document.querySelectorAll('#nav a').forEach(a=>{const h=a.getAttribute('href').replace(/^\//,'')||'home';a.classList.toggle('on',h===here);if(h===here)a.setAttribute('aria-current','page')});
+const nav=$('nav'),menu=$('menu');menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+// reveal on scroll
+const els=document.querySelectorAll('.card,.wc,.it,.step,.rev,.shot,.fact,.pol,.sv,.grp .lead,.phead,.quote,.pkg,.intro>div,.ad');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+ els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)});
+}
+// cookie choice for analytics
+let ck=null;try{ck=localStorage.getItem('dfy-cookie-choice')}catch(e){}
+const cb=$('cookie');if(!ck)cb.classList.add('show');
+cb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;try{localStorage.setItem('dfy-cookie-choice',v)}catch(x){}
+ if(window.gtag)gtag('consent','update',{analytics_storage:v==='accepted'?'granted':'denied'});cb.classList.remove('show')});
+})();
