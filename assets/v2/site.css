@@ -500,3 +500,5 @@ section.pg.on .ring ellipse{animation:none!important}
  background:rgba(255,255,255,.22)!important;border:1.5px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff!important;transition:background .25s,transform .25s!important}
 .shot .go::after{width:9px;height:9px;margin-left:-3px}
 .shot:hover .go{background:#fff!important;color:var(--p)!important;transform:translateX(3px)!important}
+/* every button fully rounded, like Let's Build Your Brand */
+.btn,.cta,.ad .btn,.ad .cta,button.btn,.cgrid button[type=submit],.cur button,.chips .chip,.chip{border-radius:999px!important}

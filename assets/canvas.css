@@ -2331,3 +2331,4 @@ img.soc-inline,.footgrid img.soc-inline{width:1.45em!important;height:1.45em!imp
 /* play button: dead centre on the video, icon centred in the button */
 .vp-big{left:0;right:0;top:0;bottom:0;margin:auto!important}
 .vp-big svg{margin:0!important;display:block}
+.btn,.btn-sm,a.btn,button.btn{border-radius:999px!important}
