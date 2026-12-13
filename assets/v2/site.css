@@ -368,3 +368,8 @@ section.pg.on .wave path{stroke-dasharray:none;animation:none}
 .card.k1 p,.card.k2 p,.card.k3 p,.card.k4 p{color:rgba(255,255,255,.92)}
 .card.k1 .more,.card.k2 .more,.card.k3 .more,.card.k4 .more{color:#fff}
 .card .tile{filter:drop-shadow(0 10px 16px rgba(40,0,90,.28))}
+/* stronger, more visible two-tone gradients */
+.card.k1{background:radial-gradient(120% 90% at 100% 0%,#E04BFF 0%,rgba(224,75,255,0) 55%),linear-gradient(150deg,#A43BFF 0%,#7A1FE0 60%,#5B12C2 100%)}
+.card.k2{background:radial-gradient(120% 90% at 100% 0%,#FF7AE6 0%,rgba(255,122,230,0) 55%),linear-gradient(150deg,#E62EF5 0%,#B414D8 60%,#8A10C0 100%)}
+.card.k3{background:radial-gradient(120% 90% at 100% 0%,#B06BFF 0%,rgba(176,107,255,0) 55%),linear-gradient(150deg,#5E9BFF 0%,#3A6FF5 60%,#2B4FD8 100%)}
+.card.k4{background:linear-gradient(140deg,#7A1FE0 0%,#D21CF2 50%,#4D8BFF 100%)}
