@@ -515,3 +515,16 @@ section.pg.on .ring ellipse{animation:none!important}
 .echo span{color:rgba(157,44,255,.11)}
 .echo.e2 span,.echo.e4 span{color:rgba(210,28,242,.09)}
 .lines{top:12%;height:82%}
+/* ===== hero backgrounds: a deeper brand purple ===== */
+body{background:linear-gradient(180deg,#E4CCFF 0%,#EFCFFB 55%,#DCDDFF 100%)}
+.hero,.ph{background:linear-gradient(180deg,#E2C8FF 0%,#EACBFB 55%,#D9D9FF 100%)}
+/* faded gradient words, still, repeating across */
+.echo span{background:linear-gradient(90deg,#9D2CFF 0%,#D21CF2 50%,#4D8BFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;opacity:.16}
+.echo.e2 span,.echo.e4 span{opacity:.12}
+.echoes{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none;display:flex;flex-direction:column;justify-content:center;gap:0}
+.erow{white-space:nowrap;font-weight:700;font-size:clamp(70px,11vw,170px);line-height:.88;letter-spacing:-.04em;
+ background:linear-gradient(90deg,#9D2CFF 0%,#D21CF2 50%,#4D8BFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.15;width:max-content}
+.erow.r1,.erow.r3,.erow.r5{transform:translateX(-14%)}
+.erow.r2,.erow.r4{transform:translateX(-36%);opacity:.11}
+.ph>.wrap{position:relative;z-index:2}
+.erow{opacity:.11}.erow.r2,.erow.r4{opacity:.08}
