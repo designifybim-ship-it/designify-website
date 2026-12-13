@@ -45,7 +45,7 @@ const sg=[['palette','p','Brand & Design','Branding and everyday graphics that m
  ['desktop','p','Web & Digital','Websites, digital graphics and booking tools that help your business look good and run better online.',[['images','Digital and website graphics','Banners, hero images and digital graphics for your site and campaigns.'],['laptop','Website creation and setup','From a one-page site to a full custom website, plus Wix and Shopify builds.'],['gears','Digital business setup','Acuity, Fresha, Square and form setup that makes booking with you easy.'],['film','Motion and animated graphics','Animated posts and promos that add movement to your content.'],['chart-line','Business dashboards','Sales, bookings, stock or social stats in one simple view.']]],
  ['calendar-days','b','Content & Social','Planning and page support to keep your socials active, organised and on-brand.',[['calendar-days','Content calendar planning','A monthly plan of what to post and when, so you never have to guess.'],['hashtag','Social media page setup','Your pages set up with branded visuals, links and the right details.'],['clipboard-check','Page management and support','Posting, profile updates and page upkeep (messages and comments not included).'],['bullhorn','Campaign planning','Planning for launches, promotions and seasonal campaigns.'],['images','Social media graphic packs','Bundles of matching posts for when you need several at once.']]]];
 const bgs=['var(--c1)','var(--c2)','var(--c3)','var(--lav)'];
-$('svcGroups').innerHTML=sg.map((g,gi)=>`<div class="grp"><div class="lead">${T(g[0],g[1])}<h2>${g[2].replace('&','&amp;')}</h2><p>${g[3]}</p><a class="btn line" href="pricing">See prices</a></div><div class="g2">${g[4].map((x,i)=>`<div class="it v${(i+gi)%4+1}">${T(x[0],['b','g','p','b'][(i+gi)%4])}<div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div></div>`).join('');
+$('svcGroups').innerHTML=sg.map((g,gi)=>`<div class="grp" id="${['brand-design','business-essentials','web-digital','content-social'][gi]}"><div class="lead">${T(g[0],g[1])}<h2>${g[2].replace('&','&amp;')}</h2><p>${g[3]}</p><a class="btn line" href="pricing">See prices</a></div><div class="g2">${g[4].map((x,i)=>`<div class="it v${(i+gi)%4+1}">${T(x[0],['b','g','p','b'][(i+gi)%4])}<div><b>${x[1]}</b><span>${x[2]}</span></div></div>`).join('')}</div></div>`).join('');
 const pr=[['Branding','pen-nib','Logo Creation','A custom logo designed around your business, refined with you and delivered as PNG, PDF and SVG files.','$50'],['Branding','layer-group','Brand Identity Kit','Your full logo system, colour palette and fonts, plus a short brand guide so everything stays consistent.','$350'],
  ['Marketing & Social','file-image','Flyer Design','An eye-catching flyer for print or online that makes your offer clear and keeps it on-brand.','$75'],['Marketing & Social','mobile-screen-button','Social Media Post','One branded social media post or promo graphic that gets your message across at a glance.','$65'],
  ['Marketing & Social','images','Social Media Graphic Pack','A set of 5 matching branded social posts, for less than buying them one at a time.','$300','5-post pack from'],['Marketing & Social','film','Motion Graphic','A simple animated post or promo graphic that adds movement and catches the eye in a busy feed.','$100'],
@@ -122,7 +122,21 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=
 applyCur();
 // nav state + menu
 const here=location.pathname.replace(/\/$/,'').split('/').pop()||'home';
-document.querySelectorAll('#nav a').forEach(a=>{const h=a.getAttribute('href').replace(/^\//,'')||'home';a.classList.toggle('on',h===here);if(h===here)a.setAttribute('aria-current','page')});
+const topLinks=[...document.querySelectorAll('#nav > a, #nav .ddt')];
+topLinks.forEach(a=>{const h=a.getAttribute('href').replace(/^\//,'')||'home';const on=h===here;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page')});
+const glide=document.querySelector('#nav .glide');
+const moveGlide=el=>{if(!glide||!el||innerWidth<1100)return;const n=$('nav').getBoundingClientRect(),r=el.getBoundingClientRect();glide.style.width=r.width+'px';glide.style.transform=`translateX(${r.left-n.left}px)`;glide.classList.add('show')};
+const homeLink=document.querySelector('#nav .on');
+requestAnimationFrame(()=>moveGlide(homeLink));setTimeout(()=>moveGlide(homeLink),900);if(document.fonts)document.fonts.ready.then(()=>moveGlide(homeLink));addEventListener('resize',()=>moveGlide(homeLink));
+topLinks.forEach(a=>a.addEventListener('mouseenter',()=>moveGlide(a)));
+$('nav').addEventListener('mouseleave',()=>moveGlide(homeLink));
+const dd=document.querySelector('.dd');
+if(dd){const t=dd.querySelector('.ddt');let tm;
+ const open=()=>{clearTimeout(tm);dd.classList.add('open');t.setAttribute('aria-expanded','true')};
+ const close=()=>{tm=setTimeout(()=>{dd.classList.remove('open');t.setAttribute('aria-expanded','false')},140)};
+ dd.addEventListener('mouseenter',()=>{if(innerWidth>=1100)open()});dd.addEventListener('mouseleave',()=>{if(innerWidth>=1100)close()});
+ dd.addEventListener('focusin',()=>{if(innerWidth>=1100)open()});dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')dd.classList.remove('open')});}
 const nav=$('nav'),menu=$('menu');menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 // reveal on scroll
 const els=document.querySelectorAll('.card,.wc,.it,.step,.rev,.shot,.fact,.pol,.sv,.grp .lead,.phead,.quote,.pkg,.intro>div,.ad');
