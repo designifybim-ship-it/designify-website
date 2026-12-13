@@ -656,3 +656,4 @@ h2{letter-spacing:-.01em}
 .ad .stick small{display:block;font-size:12.5px;line-height:1;font-weight:600;color:#6F6877}
 .ad .stick b{display:block;line-height:.86;margin:2px 0 1px;letter-spacing:-.04em;background:linear-gradient(110deg,#9D2CFF,#D21CF2);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:900px){.ad-flyers .flyers{margin:14px auto -70px!important}.ad-flyers{margin-bottom:70px}}
+@media (min-width:901px){.ad-flyers .flyers{top:-60px;right:-5%;width:min(660px,128%)}}
