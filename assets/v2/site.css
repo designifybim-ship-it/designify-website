@@ -357,3 +357,14 @@ section.pg.on .wave path{stroke-dasharray:none;animation:none}
 /* squiggles sit fully inside their cards */
 .card .sq{right:20px;top:20px;width:84px;overflow:visible}
 @media (max-width:700px){.card .sq{width:70px;right:16px;top:16px}}
+.wave{overflow:visible}
+@media (max-width:700px){.wave{left:16px;right:auto;width:calc(100% - 32px);bottom:9%}}
+/* strong gradient category cards, white text, icon in the alternate colour */
+.card.k1{background:linear-gradient(135deg,#B45CFF 0%,#9D2CFF 55%,#7A1FE0 100%)}
+.card.k2{background:linear-gradient(135deg,#F06BFF 0%,#D21CF2 55%,#A812C9 100%)}
+.card.k3{background:linear-gradient(135deg,#7FAEFF 0%,#4D8BFF 55%,#2E6BFF 100%)}
+.card.k4{background:linear-gradient(135deg,#9D2CFF 0%,#D21CF2 50%,#6B7CFF 100%)}
+.card.k1,.card.k2,.card.k3,.card.k4{color:#fff;box-shadow:0 18px 40px rgba(122,31,224,.18)}
+.card.k1 p,.card.k2 p,.card.k3 p,.card.k4 p{color:rgba(255,255,255,.92)}
+.card.k1 .more,.card.k2 .more,.card.k3 .more,.card.k4 .more{color:#fff}
+.card .tile{filter:drop-shadow(0 10px 16px rgba(40,0,90,.28))}
