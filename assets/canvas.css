@@ -2327,3 +2327,4 @@ img.soc-inline,.footgrid img.soc-inline{width:1.45em!important;height:1.45em!imp
 .footgrid li>a:has(>.soc-inline)::after{left:34px;width:calc(100% - 34px)}
 .wa-solid{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;background:currentColor;-webkit-mask:url(icons/wa-solid.webp) center/contain no-repeat;mask:url(icons/wa-solid.webp) center/contain no-repeat;flex:none}
 .footgrid .social-links img.soc3d{width:100%!important;height:100%!important}
+.svc-img .svc-ic>img.tile3d,.svc-card:hover .svc-img .svc-ic>img.tile3d{position:static!important;inset:auto!important;width:100%!important;height:auto!important;object-fit:contain!important;border-radius:0!important;transform:none!important;transition:none!important}
