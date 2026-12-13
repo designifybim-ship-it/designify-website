@@ -135,4 +135,8 @@ let ck=null;try{ck=localStorage.getItem('dfy-cookie-choice')}catch(e){}
 const cb=$('cookie');if(!ck)cb.classList.add('show');
 cb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;try{localStorage.setItem('dfy-cookie-choice',v)}catch(x){}
  if(window.gtag)gtag('consent','update',{analytics_storage:v==='accepted'?'granted':'denied'});cb.classList.remove('show')});
+
+// pause hero animations when scrolled away
+const hero=document.querySelector('.hero');
+if(hero&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>hero.classList.toggle('off',!e.isIntersecting))).observe(hero)}
 })();

@@ -464,3 +464,39 @@ section.pg.on .wave path{stroke-dasharray:none;animation:none}
  background:linear-gradient(165deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 46%),radial-gradient(120% 60% at 50% 120%,rgba(255,255,255,.18),transparent 60%)}
 .card>*,.it>*,.rev>*{position:relative;z-index:1}
 .card .sq,.rev .sq,.rev .qm{position:absolute}
+/* ===== performance: only cheap, GPU-friendly motion ===== */
+.panel::after{animation:none!important}
+section.pg.on .ring ellipse{animation:none!important}
+.ring{will-change:transform;animation:ringwhole 12s linear infinite}
+@keyframes ringwhole{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
+.lines{will-change:transform;animation:sway 9s ease-in-out infinite alternate}
+.wave{will-change:transform;animation:sway2 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translate3d(-2%,0,0) scaleY(1)}to{transform:translate3d(2%,-10px,0) scaleY(1.15)}}
+@keyframes sway2{from{transform:translate3d(0,0,0) scaleY(1)}to{transform:translate3d(0,-8px,0) scaleY(1.25)}}
+.echo .trk,.card .sq,.rev .sq{will-change:transform}
+.card.k1,.card.k2,.card.k3,.card.k4,.it.v1,.it.v2,.it.v3,.it.v4,.rev.v1,.rev.v2,.rev.v3,.rev.v4{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (max-width:900px),(hover:none){.card.k1,.card.k2,.card.k3,.card.k4,.it.v1,.it.v2,.it.v3,.it.v4,.rev.v1,.rev.v2,.rev.v3,.rev.v4{-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* pause hero motion when it is off screen */
+.hero.off *,.hero.off{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.ring,.lines,.wave{animation:none}}
+
+/* lighter hero layers */
+.echo span{background:none;color:rgba(157,44,255,.12);opacity:1}
+@keyframes sway{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(2%,-10px,0)}}
+@keyframes sway2{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-10px,0)}}
+/* sections start with a flowing wave edge instead of a plain rounded box */
+.panel{border-radius:0!important;margin-top:-70px;padding-top:110px;box-shadow:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2090V52C150%2018%20300%206%20470%2024S760%2080%20960%2070S1280%208%201440%2030V90Z%22/%3E%3C/svg%3E") top/100% 90px no-repeat,linear-gradient(#000,#000) 0 89px/100% calc(100% - 89px) no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2090%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2090V52C150%2018%20300%206%20470%2024S760%2080%20960%2070S1280%208%201440%2030V90Z%22/%3E%3C/svg%3E") top/100% 90px no-repeat,linear-gradient(#000,#000) 0 89px/100% calc(100% - 89px) no-repeat}
+@media (max-width:700px){.panel{margin-top:-46px;padding-top:80px;-webkit-mask-size:100% 56px,100% calc(100% - 55px);mask-size:100% 56px,100% calc(100% - 55px);-webkit-mask-position:top,0 55px;mask-position:top,0 55px}}
+/* work cards: caption on a brand-colour fade, no white box */
+.shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;pointer-events:none;z-index:1;
+ background:linear-gradient(to top,rgba(122,31,224,.96) 0%,rgba(157,44,255,.72) 32%,rgba(210,28,242,.28) 66%,rgba(210,28,242,0) 100%);transition:height .35s}
+.shot:hover::after{height:62%}
+.shot figcaption{left:22px;right:70px;bottom:20px;padding:0;border-radius:0;background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;z-index:2;color:#fff}
+.shot b{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.01em}
+.shot small{display:block;margin-top:2px;color:rgba(255,255,255,.88)!important;font-size:14.5px;font-weight:400}
+.shot .go{top:auto!important;bottom:22px;right:20px;width:42px;height:42px;padding:0!important;border-radius:50%!important;justify-content:center;opacity:1!important;transform:none!important;z-index:2;font-size:0!important;
+ background:rgba(255,255,255,.22)!important;border:1.5px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff!important;transition:background .25s,transform .25s!important}
+.shot .go::after{width:9px;height:9px;margin-left:-3px}
+.shot:hover .go{background:#fff!important;color:var(--p)!important;transform:translateX(3px)!important}
