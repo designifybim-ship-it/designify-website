@@ -11,9 +11,9 @@ document.querySelectorAll('.cur').forEach(box=>{box.innerHTML='<span>Show prices
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('dfy-cur',cur)}catch(x){}applyCur()})});
 if(document.querySelector('.cur'))fetch('https://api.frankfurter.dev/v2/rates?base=usd&quotes=cad,gbp,eur').then(r=>r.json()).then(d=>{const q=d.rates||(Array.isArray(d)?Object.fromEntries(d.map(x=>[x.quote,x.rate])):{});['CAD','GBP','EUR'].forEach(k=>{const v=q[k]||q[k.toLowerCase()];if(v)rates[k]=v*.5});applyCur()}).catch(()=>{});
 
-const SQ=['<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 10 C 60 30, 30 60, 70 70 S 110 110, 100 118" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="10" stroke-linecap="round"/></svg>',
- '<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24 M62 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24 M94 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="8" stroke-linecap="round"/></svg>',
- '<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><circle cx="80" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="10"/><circle cx="34" cy="88" r="10" fill="rgba(255,255,255,.75)"/></svg>'];
+const SQ=['<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><path d="M20 10 C 60 30, 30 60, 70 70 S 110 110, 100 118" fill="none" stroke="url(#gSq)" stroke-width="10" stroke-linecap="round"/></svg>',
+ '<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24 M62 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24 M94 8 q 12 12 0 24 q -12 12 0 24 q 12 12 0 24" fill="none" stroke="url(#gSq)" stroke-width="8" stroke-linecap="round"/></svg>',
+ '<svg class="sq" viewBox="0 0 120 120" aria-hidden="true"><circle cx="80" cy="40" r="34" fill="none" stroke="url(#gSq)" stroke-width="10"/><circle cx="34" cy="88" r="10" fill="rgba(255,255,255,.75)"/></svg>'];
 window.SQ=SQ;
 const groups=[
  ['palette','g','Brand & Design','Logos, brand identity, flyers and social graphics that make you easy to recognise.','k1'],

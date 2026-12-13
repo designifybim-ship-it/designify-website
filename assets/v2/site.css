@@ -303,11 +303,11 @@ img{height:auto}
 @media(max-width:420px){.wrap{width:calc(100% - 24px)}.panel{border-radius:32px 32px 0 0;padding:48px 0 70px}.ad .txt{padding:36px 20px 6px}.btn,.cta{width:100%}.acts{width:100%}.intro .acts .btn,.intro .acts .cta{width:auto;flex:1 1 auto}}
 @media(hover:none){.card:hover,.pkg:hover,.sv:hover{transform:none}}
 
-/* service items: centred */
-.it{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:14px!important;padding:30px 24px!important}
-.it .tile{width:64px!important}
-.it b{font-size:18px;margin-bottom:6px}
-.it span{display:block;max-width:34ch;margin:0 auto;font-weight:400}
+/* service items: icon left, text beside it, both centred vertically */
+.it{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:18px!important}
+.it .tile{width:52px!important;flex:none}
+.it b{font-size:18px;margin-bottom:4px}
+.it span{display:block;font-weight:400}
 /* ad buttons share one shape */
 .ad .btn{border-radius:999px}
 /* no clipped letters on gradient text, less cramped big type */
