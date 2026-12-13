@@ -337,3 +337,14 @@ footer a[href^="mailto"]:hover,footer a[href^="tel"]:hover{text-decoration:under
 .hero .ring2,.ring2{display:none!important}
 .ring ellipse{transform-box:view-box;transform-origin:200px 150px;animation:draw 2.2s ease .3s both,ringspin 14s linear 2.5s infinite}
 @media (prefers-reduced-motion:reduce){.ring ellipse{animation:none}}
+/* brand pattern behind the hero sections */
+.hero,.ph{isolation:isolate}
+.hero::before,.ph::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M18 12v12M12 18h12' stroke='%239D2CFF' stroke-width='2.6' stroke-linecap='round' opacity='.5'/%3E%3Ccircle cx='54' cy='54' r='2.6' fill='%23D21CF2' opacity='.45'/%3E%3Ccircle cx='54' cy='18' r='1.6' fill='%234D8BFF' opacity='.45'/%3E%3Ccircle cx='18' cy='54' r='1.6' fill='%239D2CFF' opacity='.35'/%3E%3C/svg%3E");
+ background-size:72px 72px;
+ -webkit-mask-image:radial-gradient(120% 90% at 50% 40%,#000 30%,rgba(0,0,0,.35) 75%,transparent 100%);mask-image:radial-gradient(120% 90% at 50% 40%,#000 30%,rgba(0,0,0,.35) 75%,transparent 100%);
+ animation:patdrift 40s linear infinite}
+@keyframes patdrift{to{background-position:72px 72px}}
+@media (prefers-reduced-motion:reduce){.hero::before,.ph::before{animation:none}}
+@media (max-width:700px){.hero::before,.ph::before{background-size:56px 56px}}
+.hero::before,.ph::before{opacity:.38}
