@@ -543,3 +543,7 @@ body{background:linear-gradient(180deg,#E4CCFF 0%,#EFCFFB 55%,#DCDDFF 100%)}
 .ph h1,.ph h1 span{letter-spacing:-.012em!important}
 .ad h2{letter-spacing:-.012em!important}
 h2{letter-spacing:-.01em}
+/* hero headlines: slightly tighter letters and lines */
+.ph h1,.ph h1 span{letter-spacing:-.025em!important}
+.ph h1 span{line-height:.82}
+.mega.one{letter-spacing:-.03em}
