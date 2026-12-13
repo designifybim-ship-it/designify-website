@@ -2325,3 +2325,4 @@ img.soc-inline,.footgrid img.soc-inline{width:1.45em!important;height:1.45em!imp
 .footgrid li:has(>a>.soc-inline){padding-left:0}
 .footgrid li>a:has(>.soc-inline){display:inline-block;padding-left:34px}
 .footgrid li>a:has(>.soc-inline)::after{left:34px;width:calc(100% - 34px)}
+.wa-solid{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;background:currentColor;-webkit-mask:url(icons/wa-solid.webp) center/contain no-repeat;mask:url(icons/wa-solid.webp) center/contain no-repeat;flex:none}
