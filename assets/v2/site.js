@@ -137,7 +137,11 @@ if(dd){const t=dd.querySelector('.ddt');let tm;
  dd.addEventListener('mouseenter',()=>{if(innerWidth>=1100)open()});dd.addEventListener('mouseleave',()=>{if(innerWidth>=1100)close()});
  dd.addEventListener('focusin',()=>{if(innerWidth>=1100)open()});dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')dd.classList.remove('open')});}
-const nav=$('nav'),menu=$('menu');menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+const nav=$('nav'),menu=$('menu');const setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu');document.documentElement.classList.toggle('menu-open',o)};
+menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+addEventListener('resize',()=>{if(innerWidth>=1100)setMenu(false)});
 // reveal on scroll
 const els=document.querySelectorAll('.card,.wc,.it,.step,.rev,.shot,.fact,.pol,.sv,.grp .lead,.phead,.quote,.pkg,.intro>div,.ad');
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
