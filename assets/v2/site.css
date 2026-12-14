@@ -724,6 +724,12 @@ h2{letter-spacing:-.01em}
 }
 @media (max-width:1099px){.nav>a:last-of-type{grid-column:1/-1;min-height:84px;flex-direction:row;align-items:center;justify-content:flex-start}}
 
-.webad{display:block;width:100vw;margin:0 0 44px calc(50% - 50vw);overflow:hidden}
+.webad{position:relative;display:block;width:100vw;margin:0 0 44px calc(50% - 50vw);overflow:hidden}
 .webad img{display:block;width:100%;height:auto}
 @media(max-width:700px){.webad{margin-bottom:28px}}
+.webad .wl{position:absolute;height:auto;filter:drop-shadow(0 1.6vw 1.6vw rgba(40,0,90,.42));animation:wfloat 6s ease-in-out infinite;will-change:transform}
+.webad .w2{animation-delay:-1.5s}.webad .w3{animation-delay:-3s}.webad .w4{animation-delay:-4.5s}
+.webad .wb{animation:none;filter:none}
+.webad:hover .wl:not(.wb){animation-duration:3.5s}
+@keyframes wfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5%) rotate(-.6deg)}}
+@media (prefers-reduced-motion:reduce){.webad .wl{animation:none}}
