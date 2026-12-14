@@ -723,3 +723,8 @@ h2{letter-spacing:-.01em}
  .mfoot .cta{border:0!important;min-height:0!important;flex-direction:row!important}
 }
 @media (max-width:1099px){.nav>a:last-of-type{grid-column:1/-1;min-height:84px;flex-direction:row;align-items:center;justify-content:flex-start}}
+
+.webad{display:block;border-radius:28px;overflow:hidden;margin:0 0 40px;box-shadow:0 34px 60px -30px rgba(110,30,190,.55);transition:transform .25s,box-shadow .25s}
+.webad img{display:block;width:100%;height:auto}
+.webad:hover{transform:translateY(-4px);box-shadow:0 40px 70px -30px rgba(110,30,190,.65)}
+@media(max-width:700px){.webad{border-radius:18px;margin-bottom:28px}}
