@@ -733,3 +733,5 @@ h2{letter-spacing:-.01em}
 .webad:hover .wl:not(.wb){animation-duration:3.5s}
 @keyframes wfloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5%) rotate(-.6deg)}}
 @media (prefers-reduced-motion:reduce){.webad .wl{animation:none}}
+.webad .wd,.webad .wm{position:relative}.webad .wm{display:none}
+@media(max-width:700px){.webad .wd{display:none}.webad .wm{display:block}.webad .wl{filter:drop-shadow(0 3vw 3vw rgba(40,0,90,.42))}.webad .wb{filter:none}}
