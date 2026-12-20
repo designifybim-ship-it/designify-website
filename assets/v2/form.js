@@ -153,7 +153,9 @@ function send() {
   fd.append('_subject', 'New project request: ' + (S.business || S.name)); fd.append('_captcha', 'false'); fd.append('_template', 'table');
   answers().forEach(([k, v]) => fd.append(k, v));
   btn.disabled = true; btn.textContent = 'Sending...';
-  window.dfySend(fd).then(() => {
+  const jobs = [window.dfySend(fd)], dash = window.DFY_DASH;
+  if (dash) jobs.push(fetch(dash + '/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(answers())) }).then(r => { if (!r.ok) throw new Error('dashboard'); }));
+  Promise.any(jobs).then(() => {
     store.del('dfy-form'); S = blank();
     form.innerHTML = `<div class="qdone"><div class="qh"><img class="qa" src="assets/v2/img/ariel-head.webp" alt="Ariel from Designify" width="110" height="110"><div class="qb"><h2 tabindex="-1">Thank you, ${esc(first)}!</h2><p>Your request is in. I’ll get back to you within 1 to 2 business days.</p>${tile('circle-check-g', 'qbt')}</div></div><div class="acts"><a class="cta" href="portfolio">See my work</a><button type="button" class="btn line" data-again>Send another request</button></div></div>`;
     form.querySelector('[data-again]').addEventListener('click', () => draw(true)); summary();

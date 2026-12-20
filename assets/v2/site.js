@@ -143,6 +143,12 @@ const cb=$('cookie');if(!ck)cb.classList.add('show');
 cb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;try{localStorage.setItem('dfy-cookie-choice',v)}catch(x){}
  if(window.gtag)gtag('consent','update',{analytics_storage:v==='accepted'?'granted':'denied'});cb.classList.remove('show')});
 
+// visit counts for the private dashboard: page and where they came from only, no cookies and nothing about the person
+if(window.DFY_DASH&&!navigator.webdriver){const tell=o=>fetch(window.DFY_DASH+'/api/visit',{method:'POST',keepalive:true,body:JSON.stringify(o)}).catch(()=>{});
+ let first=true;try{first=new URL(document.referrer).hostname!==location.hostname}catch(e){}
+ tell({p:location.pathname,r:document.referrer,first});
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href*="wa.me"]'))tell({e:'whatsapp'})})}
+
 // pause hero animations when scrolled away
 const hero=document.querySelector('.hero');
 if(hero&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>hero.classList.toggle('off',!e.isIntersecting))).observe(hero)}
