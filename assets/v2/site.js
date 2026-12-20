@@ -144,7 +144,9 @@ cb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(window.gtag)gtag('consent','update',{analytics_storage:v==='accepted'?'granted':'denied'});cb.classList.remove('show')});
 
 // visit counts for the private dashboard: page and where they came from only, no cookies and nothing about the person
-if(window.DFY_DASH&&!navigator.webdriver){const tell=o=>fetch(window.DFY_DASH+'/api/visit',{method:'POST',keepalive:true,body:JSON.stringify(o)}).catch(()=>{});
+window.DFY_DASH=window.DFY_DASH||'https://dashboard.designifybim.workers.dev';
+let noCount=false;try{noCount=localStorage.getItem('dfy-cookie-choice')==='declined'}catch(e){}
+if(!noCount&&!navigator.webdriver){const tell=o=>fetch(window.DFY_DASH+'/api/visit',{method:'POST',keepalive:true,body:JSON.stringify(o)}).catch(()=>{});
  let first=true;try{first=new URL(document.referrer).hostname!==location.hostname}catch(e){}
  tell({p:location.pathname,r:document.referrer,first});
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href*="wa.me"]'))tell({e:'whatsapp'})})}
