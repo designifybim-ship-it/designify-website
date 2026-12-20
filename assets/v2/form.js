@@ -61,7 +61,7 @@ const has = (k, v) => (Array.isArray(S[k]) ? S[k].includes(v) : S[k] === v);
 /* ---------- pieces ---------- */
 const chips = (name, opts, many) => `<div class="qc">${opts.map(o => `<label><input type="${many ? 'checkbox' : 'radio'}" name="${esc(name)}" value="${esc(o)}"${has(name, o) ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`;
 const group = (title, inner, note = '') => `<fieldset class="qg"><legend>${title}${note ? `<small>${note}</small>` : ''}</legend>${inner}</fieldset>`;
-const field = (name, label, o = {}) => `<label class="qi${o.wide ? ' wide' : ''}"><span>${label}${o.must ? '' : ' <small>optional</small>'}</span>${o.rows ? `<textarea name="${esc(name)}" rows="${o.rows}" placeholder="${esc(o.ph || '')}">${esc(S[name])}</textarea>` : `<input name="${esc(name)}" type="${o.type || 'text'}"${o.keys ? ` inputmode="${o.keys}"` : ''} enterkeyhint="next" value="${esc(S[name])}" placeholder="${esc(o.ph || '')}"${o.auto ? ` autocomplete="${o.auto}"` : ' autocomplete="off"'}${o.type === 'date' ? ` min="${today()}"` : ''}>`}<em class="qe" hidden></em></label>`;
+const field = (name, label, o = {}) => o.type === 'date' ? `<label class="qi${o.wide ? ' wide' : ''}"><span>${label} <small>optional</small></span><input type="hidden" name="${esc(name)}" value="${esc(S[name])}" data-min="${today()}"><button type="button" class="dpb ${S[name] ? '' : 'no'}" data-dp>${dpText(S[name])}</button></label>` : `<label class="qi${o.wide ? ' wide' : ''}"><span>${label}${o.must ? '' : ' <small>optional</small>'}</span>${o.rows ? `<textarea name="${esc(name)}" rows="${o.rows}" placeholder="${esc(o.ph || '')}">${esc(S[name])}</textarea>` : `<input name="${esc(name)}" type="${o.type || 'text'}"${o.keys ? ` inputmode="${o.keys}"` : ''} enterkeyhint="next" value="${esc(S[name])}" placeholder="${esc(o.ph || '')}"${o.auto ? ` autocomplete="${o.auto}"` : ' autocomplete="off"'}>`}<em class="qe" hidden></em></label>`;
 function today() { const t = new Date(); return new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
 const nice = d => { const t = new Date(d + 'T12:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); };
 
@@ -86,7 +86,7 @@ const VIEW = [
 /* ---------- drawing ---------- */
 function summary() {
   const pk = store.get('dfy-mix'), row = (l, v) => (v ? `<div><dt>${l}</dt><dd>${esc(v)}</dd></div>` : '');
-  const html = `<h3>Your project so far</h3>${S.need.length ? `<ul>${S.need.map(n => `<li>${tile(ICON[n])}${n}</li>`).join('')}</ul>` : '<p>Pick a service and it shows up here.</p>'}<dl>${row('Type', S.need.length && S.kind)}${row('Style', (S.feel || []).join(', '))}${row('Timing', S.timing)}${row('Ready by', S.ready && nice(S.ready))}${row('Budget', S.need.length && S.budget)}${row('Your monthly mix', pk)}</dl>`;
+  const html = `<h3>Your project so far</h3>${S.need.length ? `<ul>${S.need.map(n => `<li>${tile(ICON[n])}${n}</li>`).join('')}</ul>` : '<p>Pick a service and it shows up here.</p>'}<dl>${row('Type', S.need.length && S.kind)}${row('Style', (S.feel || []).join(', '))}${row('Timing', S.timing)}${row('Ready by', S.ready && nice(S.ready))}${row('Budget', S.need.length && S.budget)}${row('Your package', pk)}</dl>`;
   document.querySelectorAll('.qsum').forEach(el => { el.innerHTML = html; });
 }
 function draw(move) {

@@ -104,3 +104,36 @@
 .qdone{padding:30px 14px 32px;gap:22px}.qdone .acts{width:100%}.qsum{padding:24px 22px;border-radius:26px}
 .wa{transition:opacity .2s,transform .2s}.q-on .wa{opacity:0;pointer-events:none;transform:scale(.8)}.q-on .cookie{bottom:88px}}
 @media(prefers-reduced-motion:reduce){.qf *{transition:none!important}}
+
+/* date picker */
+.dp{position:fixed;inset:0;z-index:300;font-family:Poppins,system-ui,sans-serif;color:#26232B}
+.dp-bg{position:absolute;inset:0}
+.dp-c{position:absolute;width:356px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 0 0 1.5px #E6D5FC,0 12px 26px rgba(79,35,120,.14),0 34px 70px rgba(90,20,190,.3);opacity:0;transform:translateY(10px) scale(.97);transition:opacity .16s,transform .2s cubic-bezier(.2,1.3,.4,1)}
+.dp.in .dp-c{opacity:1;transform:none}
+.dp button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.dp button:focus-visible{outline:3px solid #B77BFF;outline-offset:2px}
+.dp-h{display:flex;align-items:center;gap:8px;padding:16px 14px 16px 18px;background:conic-gradient(rgba(150,70,255,.08) 25%,transparent 0 50%,rgba(150,70,255,.08) 0 75%,transparent 0) 0 0/64px 64px,#F1E5FF}
+.dp-h img{width:42px;height:auto;margin-right:4px;filter:drop-shadow(0 6px 7px rgba(50,60,200,.26))}
+.dp .dp-t{display:flex;align-items:center;gap:6px;margin-right:auto;font-size:19px;font-weight:700;letter-spacing:-.02em;min-height:42px;border-radius:12px}
+.dp-t i{font-style:normal;font-weight:500;color:#6A16C9}
+.dp-t svg{width:15px;color:#9D2CFF;transform:rotate(90deg);transition:transform .2s}.dp-t[aria-expanded=true] svg{transform:rotate(-90deg)}
+.dp .dp-n{width:42px;height:42px;border-radius:50%;background:#fff;color:#9D2CFF;display:grid;place-items:center;box-shadow:0 3px 10px rgba(90,30,190,.14)}
+.dp-n svg{width:18px}.dp-n[data-go="-1"] svg{transform:rotate(180deg)}.dp .dp-n:hover{background:#9D2CFF;color:#fff}.dp .dp-n:disabled{opacity:.4;pointer-events:none}
+.dp-b{padding:14px 16px 14px}
+.dp-w,.dp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dp-w[hidden]{display:none}
+.dp-w span{text-align:center;font-size:13px;font-weight:500;color:#6B6378;padding-bottom:6px}
+.dp .dp-g button{position:relative;height:42px;border-radius:14px;font-size:15.5px;font-weight:500;transition:background .12s}
+.dp .dp-g button:hover{background:#F1E5FF}
+.dp .dp-g .out{color:#8A8298}
+.dp .dp-g button:disabled{color:#C9C1D6;cursor:default;background:none}
+.dp .dp-g .now{color:#8A16E8;font-weight:700}.dp-g .now::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.dp .dp-g .on,.dp .dp-g .on:hover{color:#fff;font-weight:700;background:linear-gradient(180deg,#C254FF,#9D2CFF 55%,#8A1CF0);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),0 3px 0 #6A16C9,0 9px 14px rgba(106,22,201,.34);transform:translateY(-2px)}
+.dp-g.mo{grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 0}.dp .dp-g.mo button{height:54px;border-radius:18px}.dp .dp-g.mo button:not(.on):not(:hover){background:#F7F0FF}
+.dp-f{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1.5px solid #EFE4FC}
+.dp .dp-f button{min-height:40px;padding:0 14px;border-radius:14px;font-weight:600;font-size:15px;color:#8A16E8}.dp .dp-f button:hover{background:#F1E5FF}.dp-f [hidden]{display:none}.dp-f [data-today]{margin-left:auto}
+@media(max-width:700px){.dp-bg{background:rgba(62,20,120,.42);opacity:0;transition:opacity .2s}.dp.in .dp-bg{opacity:1}.dp-c{left:0;right:0;bottom:0;width:auto;border-radius:32px 32px 0 0;transform:translateY(60px)}.dp-h{padding:20px 18px 18px 22px}.dp-b{padding:16px 18px calc(16px + env(safe-area-inset-bottom))}.dp .dp-g button{height:46px;font-size:16.5px}}
+@media(max-height:560px){.dp-c{max-height:calc(100vh - 16px);overflow:auto}.dp-h{padding:8px 14px}.dp-h img{width:32px}.dp .dp-n{width:38px;height:38px}.dp .dp-t{min-height:38px}.dp-b{padding:8px 16px 8px}.dp .dp-g button{height:34px}.dp .dp-g.mo button{height:40px}.dp-w,.dp-g{gap:2px 4px}.dp-f{margin-top:4px;padding-top:4px}}
+@media(max-width:340px){.dp-b{padding-inline:12px}.dp-w,.dp-g{gap:2px}}
+@media(prefers-reduced-motion:reduce){.dp *{transition:none!important}}
+.qi .dpb{display:flex;align-items:center;width:100%;min-height:54px;padding:10px 12px 10px 18px;border:2px solid #DDC9F8;border-radius:18px;background:#fff url(img/t/calendar-days-b.webp) right 12px center/30px auto no-repeat;color:var(--ink);font-size:16px;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.qi .dpb.no{color:#776E85}.qi .dpb:hover{border-color:#C6A6F3}.qi .dpb:focus-visible{outline:0;border-color:var(--p);box-shadow:0 0 0 4px rgba(157,44,255,.16)}

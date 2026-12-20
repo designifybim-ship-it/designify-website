@@ -247,33 +247,10 @@ section.pg.on .bigword{animation:fade 1.4s ease both}
 
 
     .calc{margin-top:80px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
-    .svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .sv{position:relative;border-radius:22px;padding:20px;background:#fff;box-shadow:0 0 0 1.5px #EDE4F6;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:box-shadow .2s,transform .2s}
-    .sv:hover{transform:translateY(-3px)}
-    .sv.on{box-shadow:0 0 0 2.5px var(--p),0 14px 30px rgba(157,44,255,.16)}
-    .sv .top2{display:flex;gap:12px;align-items:center}
-    .sv .tile{width:46px}
-    .sv .cat{font-size:12px;font-weight:600;color:var(--p)}
-    .sv b{font-size:17px;line-height:1.25}
-    .sv p{color:var(--mut);font-size:14px}
-    .sv .rate{font-weight:700;color:var(--ink)}
-    .sv .tick{position:absolute;top:16px;right:16px;width:26px;height:26px;border-radius:8px;border:2px solid #E2D3F5;background:#fff}
-    .sv.on .tick{background:var(--grad);border-color:transparent}
-    .sv.on .tick::after{content:"";position:absolute;left:7px;top:5px;width:8px;height:12px;border:3px solid #fff;border-top:0;border-left:0;transform:rotate(45deg)}
     .qty{display:none;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--mut)}
-    .sv.on .qty{display:flex}
-    .qty button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 18px Poppins,sans-serif;color:var(--p);cursor:pointer}
-    .qty output{min-width:28px;text-align:center;font-weight:700;color:var(--ink);font-size:17px}
     .sum{position:sticky;top:100px;border-radius:28px;padding:28px;color:#fff;background:radial-gradient(70% 60% at 80% 10%,rgba(255,255,255,.2),transparent 60%),linear-gradient(140deg,#7A1FE0,#9D2CFF 40%,#D21CF2 80%,#6B7CFF);box-shadow:0 24px 50px rgba(122,31,224,.3)}
-    .sum h3{font-size:22px;font-weight:700}
-    .sum ul{list-style:none;margin:16px 0;padding:0;display:grid;gap:8px;font-size:15px}
-    .sum li{display:flex;justify-content:space-between;gap:10px}
-    .sum li.empty{opacity:.85}
-    .sum .row{display:flex;justify-content:space-between;padding-top:10px;border-top:1px dashed rgba(255,255,255,.4);font-size:15px}
-    .sum .tot{font-size:46px;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:10px}
-    .sum small{opacity:.9}
     .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.25);margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:6px;transition:width .3s}
-    .sum .cta{width:100%;margin-top:18px;background:#fff;color:var(--p)}
     .warn{display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.18);font-size:14px}.warn.show{display:block}
     @media(max-width:900px){.calc{grid-template-columns:1fr}.sum{position:static}}
     @media(max-width:560px){.svcs{grid-template-columns:1fr}}
@@ -617,7 +594,6 @@ h2{letter-spacing:-.01em}
  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(157,44,255,.06),0 6px 14px rgba(79,35,120,.07),0 22px 44px rgba(122,31,224,.14)!important}
 .wc::after,.pkg::after,.step::after,.fact::after,.pol::after,.fs::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
  background:linear-gradient(170deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 40%),radial-gradient(90% 50% at 85% 0%,rgba(210,28,242,.07),transparent 70%)}
-.sv.on{box-shadow:0 0 0 2.5px var(--p),0 14px 30px rgba(157,44,255,.18)!important}
 .top .bar{overflow:visible!important}
 
 /* ===== header v3: full-width wavy ribbon ===== */

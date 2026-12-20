@@ -1,5 +1,6 @@
 (()=>{
-const $=id=>document.getElementById(id)||document.createElement('div');
+const nowhere=document.implementation.createHTMLDocument(''); // parts a page doesn't have are built here, so their pictures never download
+const $=id=>document.getElementById(id)||nowhere.createElement('div');
 const sessionGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},sessionSet=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
 const num=t=>+String(t).replace(/[^0-9.]/g,'');
 let cur='BBD',rates={BBD:1,USD:.5,CAD:.68,GBP:.39,EUR:.46};
@@ -76,33 +77,52 @@ const wcats=['All',...new Set(work.map(w=>w[2]))],wg=$('wgrid'),wch=$('wchips');
 const PJ={"patisserie": "de-patisserie", "epic": "epic-eats", "crumbles": "crumbles-cookies", "waffle": "unique-waffle-bites", "crave": "crave-and-co", "cravebox": "crave-box", "outram": "outram-concrete", "supremo": "supremo-glass", "saltway": "saltway", "apex": "apex-car-rentals", "luxe": "luxe-by-her", "tre": "tre-hair", "bri": "sugared-by-bri", "nova": "nova-lounge", "pier": "pier-pressure", "shenika": "shenika-s-sweet-treats"};function drawW(c){wg.innerHTML=work.filter(w=>c==='All'||w[2]===c).map(w=>`<a class="shot" href="projects/${PJ[w[0]]}" aria-label="View the ${w[1]} project"><img src="assets/v2/img/w/${w[0]}.webp" alt="${w[1]} design" loading="lazy"><figcaption><b>${w[1]}</b><small>${w[3]}</small></figcaption><span class="go">View project</span></a>`).join('');wch.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));}
 wch.innerHTML=wcats.map(c=>`<button type="button" class="chip" data-c="${c}">${c.replace('&','&amp;')}</button>`).join('');
 wch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)drawW(b.dataset.c)});drawW('All');
-const cs=[['layer-group','Brand & Business','Brand Identity Support','Ongoing help keeping everything you put out on-brand.',200,'month'],
- ['address-card','Brand & Business','Business Collateral','Cards, menus, price lists, loyalty cards and other printed pieces.',45,'item',1],
- ['box','Brand & Business','Mockup Design','Realistic mockups of products, packaging and more.',50,'mockup',1],
- ['file-image','Marketing & Social','Flyer & Marketing Design','Flyers, offers, launch and event graphics.',55,'design',1],
- ['mobile-screen-button','Marketing & Social','Social Media Posts','Branded posts for launches, offers and everyday content.',35,'post',4],
- ['film','Marketing & Social','Motion Graphics','Simple animated posts and promos.',75,'animation',1],
- ['images','Digital Support','Website / Digital Graphics','Banners, ads and visual updates for your website.',65,'graphic',1],
- ['gears','Digital Support','Digital Business Support','Help with forms, booking tools and online setup.',150,'month'],
- ['calendar-days','Content & Campaign','Content Calendar Planning','A monthly plan of what to post and when.',100,'month'],
- ['clipboard-check','Content & Campaign','Page Management & Support','Posting and page upkeep. Messages and comments are not included.',250,'month'],
- ['bullhorn','Content & Campaign','Campaign Planning','Planning for launches, promotions and seasonal campaigns.',125,'month']];
-const sel=cs.map(c=>({on:false,q:c[6]||1}));
-const svcs=$('svcs'),money=n=>'$'+Math.round(n).toLocaleString('en-US');
-svcs.innerHTML=cs.map((c,i)=>`<div class="sv" data-i="${i}" role="checkbox" aria-checked="false" tabindex="0"><span class="tick"></span><div class="top2">${T(c[0],C[i%3])}<div><span class="cat">${c[1].replace('&','&amp;')}</span><b style="display:block">${c[2].replace('&','&amp;')}</b></div></div><p>${c[3]}</p><span class="rate">+$${c[4]} BBD / ${c[5]}</span>${c[5]==='month'?'':`<div class="qty"><span>Per month</span><button type="button" data-d="-1" aria-label="Fewer">−</button><output>${c[6]}</output><button type="button" data-d="1" aria-label="More">+</button></div>`}</div>`).join('');
-function calc(){let sub=0,units=0;const li=[];
- cs.forEach((c,i)=>{if(!sel[i].on)return;const q=c[5]==='month'?1:sel[i].q;const v=c[4]*q;sub+=v;units+=q;li.push(`<li><span>${c[2].replace('&','&amp;')}${c[5]==='month'?'':' × '+q}</span><b>${money(v)}</b></li>`)});
- const save=units>=5?sub*.1:0;
- $('sumList').innerHTML=li.join('')||'<li class="empty">Pick a service to start</li>';
- $('units').textContent=units+' / 12';$('ubar').style.width=Math.min(100,units/12*100)+'%';
- $('save').textContent=save?'−'+money(save):'$0 (5+ units for 10%)';
- $('tot').dataset.bbd=sub-save;$('tot').textContent=fmt(sub-save);
- $('warn').classList.toggle('show',units>12);sessionSet('dfy-mix',li.length?cs.filter((c,i)=>sel[i].on).map(c=>c[2]+(c[5]==='month'?'':' x '+sel[cs.indexOf(c)].q)).join(', ')+' | '+fmt(sub-save)+' / month':'');
- svcs.querySelectorAll('.sv').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('on',sel[i].on);el.setAttribute('aria-checked',sel[i].on);const o=el.querySelector('output');if(o)o.textContent=sel[i].q});}
-svcs.addEventListener('click',e=>{const card=e.target.closest('.sv');if(!card)return;const i=+card.dataset.i;const b=e.target.closest('button');
- if(b){sel[i].q=Math.max(1,Math.min(12,sel[i].q+ +b.dataset.d));}else{sel[i].on=!sel[i].on}calc()});
-svcs.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('sv')){e.preventDefault();e.target.click()}});
-calc();
+/* build your own package: 12 slots that fill up as services are added */
+// group, icon, name, what it is, monthly price, unit ('' means one fixed monthly service), where it sits on the booking form
+const BP=[['Brand and business',[['layer-group-g','Brand Identity Support','Keeping everything you put out on-brand.',200,'','Brand identity'],
+  ['address-card-b','Business Collateral','Cards, menus, price lists and loyalty cards.',45,'item','Business collateral'],
+  ['box-p','Mockup Design','Realistic mockups of products and packaging.',50,'mockup','Packaging and mockups']]],
+ ['Marketing and social',[['mobile-screen-button-p','Social Media Posts','Branded posts for launches, offers and every day.',35,'post','Social media graphics'],
+  ['file-image-b','Flyer & Marketing Design','Flyers, offers, launch and event graphics.',55,'design','Marketing design'],
+  ['film-g','Motion Graphics','Simple animated posts and promos.',75,'animation','Motion graphics']]],
+ ['Content and campaigns',[['calendar-days-b','Content Calendar Planning','A monthly plan of what to post and when.',100,'','Content calendar'],
+  ['clipboard-check-g','Page Management & Support','Posting and page upkeep. Messages and comments are not included.',250,'','Page management'],
+  ['bullhorn-p','Campaign Planning','Plans for launches, promos and seasonal pushes.',125,'','Campaign planning']]],
+ ['Website and digital',[['images-b','Website / Digital Graphics','Banners, ads and visual updates for your website.',65,'graphic','Marketing design'],
+  ['gears-g','Digital Business Support','Help with forms, booking tools and online setup.',150,'','Digital business setup']]]];
+if($('build').isConnected){
+ const all=BP.flatMap(g=>g[1]),wrap=$('build'),amp=t=>t.replace(/&/g,'&amp;'),pic=n=>`assets/v2/img/t/${n}.webp`;
+ let q=all.map(()=>0),order=[];
+ try{const old=JSON.parse(sessionGet('dfy-build'));if(Array.isArray(old)){order=old.filter(i=>all[i]);order.forEach(i=>q[i]++)}}catch(e){}
+ $('pbList').innerHTML=BP.map(g=>`<section class="pb-g"><h3>${g[0]}</h3>${g[1].map(s=>{const i=all.indexOf(s);return `<div class="pb-s" data-i="${i}"><img src="${pic(s[0])}" alt="" width="60" height="65" loading="lazy"><div class="pb-n"><b>${amp(s[1])}</b><p>${s[2]}</p></div><p class="pb-p"><b data-bbd="${s[3]}"></b><small>${s[4]?'per '+s[4]:'a month'}</small></p><div class="pb-c"></div></div>`}).join('')}</section>`).join('');
+ $('pbTray').innerHTML=Array.from({length:12},(_,n)=>`<li${n===4?' class="five"':''}></li>`).join('');
+ $('pbDots').innerHTML='<i></i>'.repeat(12);
+ let list=false,card=false;const bar=()=>document.body.classList.toggle('pb-on',list&&!card&&order.length>0);
+ const draw=()=>{const n=order.length,sub=order.reduce((t,i)=>t+all[i][3],0),save=n>=5?sub*.1:0;
+  wrap.querySelectorAll('.pb-s').forEach(el=>{const i=+el.dataset.i,s=all[i],c=el.querySelector('.pb-c');el.classList.toggle('on',q[i]>0);
+   const want=!q[i]?'add':s[4]?'many':'one';if(c.dataset.k!==want){const had=c.contains(document.activeElement);c.dataset.k=want;
+    c.innerHTML=want==='add'?`<button type="button" class="pb-add" data-d="1" aria-label="Add ${amp(s[1])}">Add</button>`:want==='one'?`<button type="button" class="pb-add in" data-d="-1" aria-label="${amp(s[1])} added. Tap to take it out">Added</button>`:`<div class="pb-q"><button type="button" data-d="-1" aria-label="One less">−</button><output></output><button type="button" data-d="1" aria-label="One more">+</button></div>`;
+    if(had)c.querySelector('button:last-of-type').focus()}
+   const o=c.querySelector('output');if(o)o.textContent=q[i]});
+  $('pbTray').querySelectorAll('li').forEach((li,k)=>{const i=order[k],key=i===undefined?'':String(i);if(li.dataset.k===key&&li.dataset.k!==undefined)return;li.dataset.k=key;li.classList.toggle('full',key!=='');li.innerHTML=key===''?(k===4?'<span>10% off</span>':''):`<button type="button" data-out="${k}" aria-label="Take out one ${amp(all[i][1])}" title="${amp(all[i][1])}"><img src="${pic(all[i][0])}" alt=""></button>`});
+  $('pbDots').querySelectorAll('i').forEach((d,k)=>{const i=order[k];d.innerHTML=i===undefined?'':`<img src="${pic(all[i][0])}" alt="">`});
+  $('pbCount').textContent=n>12?`12 + ${n-12} extra`:`${n} of 12`;
+  $('pbMsg').innerHTML='<span>'+(!n?'Add a service and it drops in here.':n>12?'That’s over 12 items. I’ll quote the extra separately so turnaround stays quick.':n<5?`Add ${5-n} more and <b>10% comes off</b>.`:`<b>10% off is on.</b> You save <b data-bbd="${save}"></b> a month.`)+'</span>';
+  wrap.classList.toggle('deal',n>=5);wrap.classList.toggle('some',n>0);
+  wrap.querySelectorAll('[data-tot]').forEach(t=>{t.dataset.bbd=sub-save});applyCur();
+  const names=all.map((s,i)=>q[i]?s[1]+(s[4]?' x '+q[i]:''):'').filter(Boolean);
+  sessionSet('dfy-mix',n?names.join(', ')+' | '+fmt(sub-save)+' / month':'');sessionSet('dfy-build',JSON.stringify(order));bar()};
+ const take=i=>{const k=order.lastIndexOf(i);if(k>=0){order.splice(k,1);q[i]--}};
+ wrap.addEventListener('click',e=>{const b=e.target.closest('button'),a=e.target.closest('[data-send]');
+  if(b&&b.dataset.out){take(order[+b.dataset.out]);draw();return}
+  if(b&&b.dataset.d){const i=+b.closest('.pb-s').dataset.i;if(+b.dataset.d>0){if(order.length<24){order.push(i);q[i]++}}else take(i);draw();return}
+  if(a&&order.length){let f={};try{f=JSON.parse(sessionGet('dfy-form'))||{}}catch(x){}
+   f.need=[...new Set(all.filter((s,i)=>q[i]).map(s=>s[5]))];f.kind='Custom package';f.step=f.step||0;f.seen=f.seen||0;sessionSet('dfy-form',JSON.stringify(f))}});
+ if('IntersectionObserver'in window){
+  new IntersectionObserver(e=>{list=e[0].isIntersecting;bar()},{rootMargin:'-35% 0px -20% 0px'}).observe($('pbList'));
+  new IntersectionObserver(e=>{card=e[0].isIntersecting;bar()},{rootMargin:'0px 0px -120px 0px'}).observe($('pbCard'))}
+ draw();
+}
 window.dfySend=fd=>fetch('https://formsubmit.co/ajax/designifybim@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(r=>r.json()).then(d=>{if(String(d.success)==='false')throw new Error(d.message||'not sent')});
 
 applyCur();
