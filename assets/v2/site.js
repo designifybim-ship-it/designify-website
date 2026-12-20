@@ -76,11 +76,6 @@ const wcats=['All',...new Set(work.map(w=>w[2]))],wg=$('wgrid'),wch=$('wchips');
 const PJ={"patisserie": "de-patisserie", "epic": "epic-eats", "crumbles": "crumbles-cookies", "waffle": "unique-waffle-bites", "crave": "crave-and-co", "cravebox": "crave-box", "outram": "outram-concrete", "supremo": "supremo-glass", "saltway": "saltway", "apex": "apex-car-rentals", "luxe": "luxe-by-her", "tre": "tre-hair", "bri": "sugared-by-bri", "nova": "nova-lounge", "pier": "pier-pressure", "shenika": "shenika-s-sweet-treats"};function drawW(c){wg.innerHTML=work.filter(w=>c==='All'||w[2]===c).map(w=>`<a class="shot" href="projects/${PJ[w[0]]}" aria-label="View the ${w[1]} project"><img src="assets/v2/img/w/${w[0]}.webp" alt="${w[1]} design" loading="lazy"><figcaption><b>${w[1]}</b><small>${w[3]}</small></figcaption><span class="go">View project</span></a>`).join('');wch.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));}
 wch.innerHTML=wcats.map(c=>`<button type="button" class="chip" data-c="${c}">${c.replace('&','&amp;')}</button>`).join('');
 wch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)drawW(b.dataset.c)});drawW('All');
-const needs=[['layer-group','Brand identity'],['file-image','Marketing design'],['address-card','Business collateral'],['mobile-screen-button','Social media graphics'],['box','Packaging and mockups'],['laptop','Website setup'],['gears','Digital business setup'],['chart-line','Business dashboards'],['film','Motion graphics'],['calendar-days','Content calendar'],['hashtag','Page setup'],['clipboard-check','Page management'],['bullhorn','Campaign planning']];
-$('needs').innerHTML=needs.map((n,i)=>`<label><input type="checkbox" name="need" value="${n[1]}"><img src="assets/v2/img/t/${n[0]}-${C[i%3]}.webp" alt="">${n[1]}</label>`).join('');
-const kinds=[['pen-nib','One-off project'],['calendar-days','Monthly design support'],['cube','Custom package'],['comment-dots','Not sure yet']];
-$('kind').innerHTML=kinds.map((n,i)=>`<label><input type="radio" name="kind" value="${n[1]}"${i?'':' checked'}><img src="assets/v2/img/t/${n[0]}-${C[i%3]}.webp" alt="">${n[1]}</label>`).join('');
-
 const cs=[['layer-group','Brand & Business','Brand Identity Support','Ongoing help keeping everything you put out on-brand.',200,'month'],
  ['address-card','Brand & Business','Business Collateral','Cards, menus, price lists, loyalty cards and other printed pieces.',45,'item',1],
  ['box','Brand & Business','Mockup Design','Realistic mockups of products, packaging and more.',50,'mockup',1],
@@ -108,17 +103,7 @@ svcs.addEventListener('click',e=>{const card=e.target.closest('.sv');if(!card)re
  if(b){sel[i].q=Math.max(1,Math.min(12,sel[i].q+ +b.dataset.d));}else{sel[i].on=!sel[i].on}calc()});
 svcs.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&e.target.classList.contains('sv')){e.preventDefault();e.target.click()}});
 calc();
-$('cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,ok=$('ok'),btn=f.querySelector('button[type=submit]');
- const needs=[...f.querySelectorAll('input[name=need]:checked')].map(i=>i.value);
- if(!needs.length){ok.textContent='Pick at least one service so I know what you need.';ok.classList.add('show');f.querySelector('#needs input').focus();return}
- if(!f.reportValidity())return;
- const fd=new FormData();fd.append('_subject','New project request: '+($('f-biz').value||$('f-name').value));fd.append('_captcha','false');fd.append('_template','table');
- fd.append('name',$('f-name').value);fd.append('business',$('f-biz').value||'Not given');fd.append('email',$('f-mail').value);fd.append('phone_whatsapp',$('f-tel').value||'Not given');
- fd.append('services',needs.join(', '));fd.append('type',(f.querySelector('input[name=kind]:checked')||{}).value||'');fd.append('budget',$('f-bud').value);fd.append('start_date',$('f-date').value||'Not given');fd.append('details',$('f-msg').value);
- const pk=sessionGet('dfy-mix');if(pk)fd.append('custom_package',pk);
- btn.disabled=true;btn.textContent='Sending...';
- fetch('https://formsubmit.co/ajax/designifybim@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(r=>r.json()).then(()=>{ok.textContent="Thank you! Your request is in. I'll get back to you within 1 to 2 business days.";ok.classList.add('show');f.reset();btn.textContent='Request Sent'})
- .catch(()=>{ok.textContent='That did not send. Please message me on WhatsApp at +1 (246) 230-1679 or email designifybim@gmail.com.';ok.classList.add('show');btn.disabled=false;btn.textContent='Send Project Request'});});
+window.dfySend=fd=>fetch('https://formsubmit.co/ajax/designifybim@gmail.com',{method:'POST',headers:{'Accept':'application/json'},body:fd}).then(r=>r.json()).then(d=>{if(String(d.success)==='false')throw new Error(d.message||'not sent')});
 
 applyCur();
 // nav state + menu
