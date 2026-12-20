@@ -126,6 +126,11 @@ section.pg.on .bigword{animation:fade 1.4s ease both}
       .pkg .btn{margin-top:22px;width:100%;color:#fff;box-shadow:0 10px 22px color-mix(in srgb,var(--pc) 35%,transparent)}
 .pkg:hover{transform:translateY(-6px)}.pkg{transition:transform .3s,box-shadow .3s}
       @media(max-width:900px){.pk3{grid-template-columns:1fr}}
+      /* side by side, every part of the three cards sits on the same line */
+      @media(min-width:901px){
+        @supports (grid-template-rows:subgrid){.pk3>.pkg{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;align-content:start}.pk3>.pkg .tile{justify-self:start}}
+        @supports not (grid-template-rows:subgrid){.pk3>.pkg .d{min-height:4.8em}}
+      }
       .revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
       .rev{border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px}
       .rev:nth-child(3n+1){background:var(--c1)}.rev:nth-child(3n+2){background:var(--c2)}.rev:nth-child(3n){background:var(--c3)}
