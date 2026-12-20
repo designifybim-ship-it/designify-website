@@ -61,7 +61,7 @@ const has = (k, v) => (Array.isArray(S[k]) ? S[k].includes(v) : S[k] === v);
 /* ---------- pieces ---------- */
 const chips = (name, opts, many) => `<div class="qc">${opts.map(o => `<label><input type="${many ? 'checkbox' : 'radio'}" name="${esc(name)}" value="${esc(o)}"${has(name, o) ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`;
 const group = (title, inner, note = '') => `<fieldset class="qg"><legend>${title}${note ? `<small>${note}</small>` : ''}</legend>${inner}</fieldset>`;
-const field = (name, label, o = {}) => `<label class="qi${o.wide ? ' wide' : ''}"><span>${label}${o.must ? '' : ' <small>optional</small>'}</span>${o.rows ? `<textarea name="${esc(name)}" rows="${o.rows}" placeholder="${esc(o.ph || '')}">${esc(S[name])}</textarea>` : `<input name="${esc(name)}" type="${o.type || 'text'}" value="${esc(S[name])}" placeholder="${esc(o.ph || '')}"${o.auto ? ` autocomplete="${o.auto}"` : ' autocomplete="off"'}${o.type === 'date' ? ` min="${today()}"` : ''}>`}<em class="qe" hidden></em></label>`;
+const field = (name, label, o = {}) => `<label class="qi${o.wide ? ' wide' : ''}"><span>${label}${o.must ? '' : ' <small>optional</small>'}</span>${o.rows ? `<textarea name="${esc(name)}" rows="${o.rows}" placeholder="${esc(o.ph || '')}">${esc(S[name])}</textarea>` : `<input name="${esc(name)}" type="${o.type || 'text'}"${o.keys ? ` inputmode="${o.keys}"` : ''} enterkeyhint="next" value="${esc(S[name])}" placeholder="${esc(o.ph || '')}"${o.auto ? ` autocomplete="${o.auto}"` : ' autocomplete="off"'}${o.type === 'date' ? ` min="${today()}"` : ''}>`}<em class="qe" hidden></em></label>`;
 function today() { const t = new Date(); return new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
 const nice = d => { const t = new Date(d + 'T12:00'); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); };
 
@@ -78,7 +78,7 @@ const VIEW = [
   () => group('When do you need it?', chips('timing', TIMING)) +
     `<div class="qf2">${field('start', 'Preferred start date', { type: 'date' })}${field('ready', 'Must be ready by', { type: 'date' })}</div>` +
     group('What’s your budget?', chips('budget', BUDGET)) +
-    `<div class="qf2">${field('name', 'Your name', { must: 1, auto: 'name' })}${field('business', 'Business or brand name', { auto: 'organization' })}${field('email', 'Email', { must: 1, type: 'email', auto: 'email' })}${field('phone', 'Phone or WhatsApp', { type: 'tel', auto: 'tel' })}</div>` +
+    `<div class="qf2">${field('name', 'Your name', { must: 1, auto: 'name' })}${field('business', 'Business or brand name', { auto: 'organization' })}${field('email', 'Email', { must: 1, type: 'email', keys: 'email', auto: 'email' })}${field('phone', 'Phone or WhatsApp', { type: 'tel', keys: 'tel', auto: 'tel' })}</div>` +
     group('Best way to reach you', chips('reach', ['WhatsApp', 'Email', 'Phone call'])) +
     group('How did you find me?', chips('found', ['Instagram', 'Facebook', 'Google', 'A friend', 'Saw my work', 'Somewhere else'])) +
     `<div class="qsum in"></div>`];
@@ -94,10 +94,9 @@ function draw(move) {
   form.innerHTML = `<div class="qtop"><ol class="qst">${STEPS.map((x, i) => `<li class="${i === n ? 'on' : i < n ? 'past' : ''}"><button type="button" data-go="${i}"${i > S.seen ? ' disabled' : ''}${i === n ? ' aria-current="step"' : ''}>${tile(x[1])}<span>${x[0]}</span></button></li>`).join('')}</ol>
     <div class="qh"><img class="qa" src="assets/v2/img/ariel-head.webp" alt="Ariel from Designify" width="110" height="110"><div class="qb"><h2 tabindex="-1">${s[2]}</h2><p>${s[3]}</p>${tile(s[1], 'qbt')}</div></div></div>
     <div class="qbody">${VIEW[n]()}</div>
-    <p class="qer" role="alert" hidden></p>
-    <div class="qnav">${n ? '<button type="button" class="btn line" data-back>Back</button>' : '<span></span>'}<button type="submit" class="cta">${n === 3 ? 'Send my request' : 'Next'}</button></div>`;
+    <div class="qnav"><p class="qer" role="alert" hidden></p>${n ? '<button type="button" class="btn line" data-back>Back</button>' : '<span></span>'}<button type="submit" class="cta">${n === 3 ? 'Send my request' : 'Next'}</button></div>`;
   summary(); save();
-  if (move) { form.querySelector('h2').focus({ preventScroll: true }); const y = form.getBoundingClientRect().top; if (y < 90 || y > innerHeight * .5) scrollTo({ top: scrollY + y - 110, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  if (move) { form.querySelector('h2').focus({ preventScroll: true }); const y = form.getBoundingClientRect().top; const gap = innerWidth <= 700 ? 84 : 110; if (y < gap - 20 || y > innerHeight * .5) scrollTo({ top: scrollY + y - gap, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 }
 function fail(name, text) {
   const el = name && form.querySelector(`[name="${name}"]`), box = el && el.closest('.qi');
@@ -161,5 +160,7 @@ function send() {
     form.querySelector('h2').focus({ preventScroll: true }); form.scrollIntoView({ block: 'center' });
   }).catch(() => { btn.disabled = false; btn.textContent = 'Send my request'; fail('', 'That did not send. Your answers are still here, so please try again, or message me on WhatsApp.'); });
 }
+/* on phones the floating WhatsApp button steps aside while the form is on screen */
+if ('IntersectionObserver' in window) new IntersectionObserver(e => document.body.classList.toggle('q-on', e[0].isIntersecting), { rootMargin: '-45% 0px 0px 0px' }).observe(form);
 draw();
 })();
