@@ -2334,3 +2334,8 @@ img.soc-inline,.footgrid img.soc-inline{width:1.45em!important;height:1.45em!imp
 .btn,.btn-sm,a.btn,button.btn{border-radius:999px!important}
 .cta-main,.cta-main::before,.cta-main::after,.cta-main .shape{animation:none!important}
 *,*::before,*::after{animation-iteration-count:1!important}
+
+/* shorter header on computers: five items, the rest in drop-downs; the phone menu keeps every page in its list */
+.tools a[role=button]{cursor:pointer}
+@media(max-width:980px){.nav-dd.web{display:none!important}}
+@media(min-width:981px){.tools>a.mo{display:none!important}.tools{gap:38px}.tools .dd-menu:not(.dd-mega){min-width:220px;padding:10px;border-radius:20px}.tools .dd-menu:not(.dd-mega) a{padding:11px 16px!important;border-radius:13px!important;font-size:15px}.tools .dd-menu:not(.dd-mega) a:hover{background:var(--lav)!important}}

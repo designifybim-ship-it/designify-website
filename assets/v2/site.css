@@ -802,3 +802,9 @@ h2{letter-spacing:-.01em}
 @media(max-width:820px){.ad-pl .art{padding:10px 0 40px}.ad-pl .pfl{width:64px}.ad-pl .stick{display:none}}
 
 .pknote{margin:30px auto 0;max-width:880px;text-align:center;font-size:17px;line-height:1.65;color:#3A3542}.pknote b{color:var(--ink);font-weight:700}
+
+/* shorter header on computers: five items, the rest in drop-downs (the phone menu keeps every page as its own button) */
+.nav button.ddt{font-family:inherit;cursor:pointer}
+.dd.web .ddp{width:340px;padding:12px}.dd.web .ddi[aria-current]{background:linear-gradient(110deg,rgba(157,44,255,.12),rgba(77,139,255,.12))!important}
+@media (max-width:1099px){.nav .dd.web{display:none!important}}
+@media (min-width:1100px){.nav>a.mo{display:none!important}.nav{gap:6px}.nav>a,.nav .ddt{padding:10px 18px;font-size:15.5px}.top .cta{display:inline-flex!important}}
