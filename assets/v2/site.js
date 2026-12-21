@@ -117,7 +117,7 @@ if($('build').isConnected){
   if(b&&b.dataset.out){take(order[+b.dataset.out]);draw();return}
   if(b&&b.dataset.d){const i=+b.closest('.pb-s').dataset.i;if(+b.dataset.d>0){if(order.length<24){order.push(i);q[i]++}}else take(i);draw();return}
   if(a&&order.length){let f={};try{f=JSON.parse(sessionGet('dfy-form'))||{}}catch(x){}
-   f.need=[...new Set(all.filter((s,i)=>q[i]).map(s=>s[5]))];f.kind='Custom package';f.step=f.step||0;f.seen=f.seen||0;sessionSet('dfy-form',JSON.stringify(f))}});
+   f.need=[...new Set(all.filter((s,i)=>q[i]).map(s=>s[5]))];f.kind='Custom package';f.mode='';f.step=f.step||0;f.seen=f.seen||0;sessionSet('dfy-form',JSON.stringify(f))}});
  if('IntersectionObserver'in window){
   new IntersectionObserver(e=>{list=e[0].isIntersecting;bar()},{rootMargin:'-35% 0px -20% 0px'}).observe($('pbList'));
   new IntersectionObserver(e=>{card=e[0].isIntersecting;bar()},{rootMargin:'0px 0px -120px 0px'}).observe($('pbCard'))}

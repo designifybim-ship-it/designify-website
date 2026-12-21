@@ -50,12 +50,14 @@ const STEPS = [
   ['Details', 'paper-plane-g', 'Last bit, how do I reach you?', 'I’ll reply within 1 to 2 business days.']];
 const BUDGET = ['Not sure yet', 'Under $250 BBD', '$250–$500 BBD', '$500–$1,000 BBD', '$1,000–$2,000 BBD', '$2,000+ BBD'];
 const TIMING = ['As soon as possible', 'In 2 to 3 weeks', 'In a month or more', 'No rush'];
+const ABOUT = ['Prices', 'Monthly packages', 'How long it takes', 'Something else'];
 
 /* ---------- what they have filled in so far ---------- */
 const blank = () => ({ step: 0, seen: 0, need: [], kind: 'One-off project', budget: 'Not sure yet' });
 let S = blank();
 try { const old = JSON.parse(store.get('dfy-form')); if (old && Array.isArray(old.need)) S = Object.assign(blank(), old); } catch (e) {}
 const save = () => store.set('dfy-form', JSON.stringify(S));
+if (location.hash === '#ask') S.mode = 'ask';
 const has = (k, v) => (Array.isArray(S[k]) ? S[k].includes(v) : S[k] === v);
 
 /* ---------- pieces ---------- */
@@ -83,6 +85,23 @@ const VIEW = [
     group('How did you find me?', chips('found', ['Instagram', 'Facebook', 'Google', 'A friend', 'Saw my work', 'Somewhere else'])) +
     `<div class="qsum in"></div>`];
 
+/* ---------- start a project, or just ask a question ---------- */
+const mode = document.querySelector('.qmode'), grid = form.closest('.cgrid');
+function modes() {
+  if (grid) grid.classList.toggle('ask', S.mode === 'ask');
+  if (!mode) return;
+  mode.hidden = false;
+  mode.innerHTML = [['', 'pen-nib-g', 'Start a project', 'Tell me about the work you need'], ['ask', 'comment-dots-p', 'Ask a question', 'Prices, timing or anything else']].map(([m, i, t, d]) => `<button type="button" data-mode="${m}" aria-pressed="${(S.mode || '') === m}">${tile(i)}<span><b>${t}</b><small>${d}</small></span></button>`).join('');
+}
+if (mode) mode.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b || (S.mode || '') === b.dataset.mode) return; S.mode = b.dataset.mode; draw(true); });
+addEventListener('hashchange', () => { if (location.hash === '#ask' && S.mode !== 'ask') { S.mode = 'ask'; draw(); } });
+const head = (h, p, t) => `<div class="qh"><img class="qa" src="assets/v2/img/ariel-head.webp" alt="Ariel from Designify" width="110" height="110"><div class="qb"><h2 tabindex="-1">${h}</h2><p>${p}</p>${tile(t, 'qbt')}</div></div>`;
+function drawAsk() {
+  form.innerHTML = `<div class="qtop">${head('Got a question?', 'Ask me anything. I’ll reply within 1 to 2 business days.', 'comment-dots-p')}</div>
+    <div class="qbody">${group('What’s it about?', chips('askAbout', ABOUT))}<div class="qf2">${field('ask', 'Your question', { must: 1, wide: 1, rows: 5, ph: 'Example: Do you design logos for food trucks?' })}${field('name', 'Your name', { must: 1, auto: 'name' })}${field('email', 'Email', { must: 1, type: 'email', keys: 'email', auto: 'email' })}${field('phone', 'Phone or WhatsApp', { type: 'tel', keys: 'tel', auto: 'tel' })}</div>${group('Best way to reach you', chips('reach', ['WhatsApp', 'Email', 'Phone call']))}</div>
+    <div class="qnav"><p class="qer" role="alert" hidden></p><span></span><button type="submit" class="cta">Send my question</button></div>`;
+}
+
 /* ---------- drawing ---------- */
 function summary() {
   const pk = store.get('dfy-mix'), row = (l, v) => (v ? `<div><dt>${l}</dt><dd>${esc(v)}</dd></div>` : '');
@@ -90,13 +109,17 @@ function summary() {
   document.querySelectorAll('.qsum').forEach(el => { el.innerHTML = html; });
 }
 function draw(move) {
+  modes();
+  if (S.mode === 'ask') drawAsk(); else draw1();
+  summary(); save();
+  if (move) { form.querySelector('h2').focus({ preventScroll: true }); const y = form.getBoundingClientRect().top; const gap = innerWidth <= 700 ? 84 : 110; if (y < gap - 20 || y > innerHeight * .5) scrollTo({ top: scrollY + y - gap, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+}
+function draw1() {
   const n = S.step, s = STEPS[n];
   form.innerHTML = `<div class="qtop"><ol class="qst">${STEPS.map((x, i) => `<li class="${i === n ? 'on' : i < n ? 'past' : ''}"><button type="button" data-go="${i}"${i > S.seen ? ' disabled' : ''}${i === n ? ' aria-current="step"' : ''}>${tile(x[1])}<span>${x[0]}</span></button></li>`).join('')}</ol>
     <div class="qh"><img class="qa" src="assets/v2/img/ariel-head.webp" alt="Ariel from Designify" width="110" height="110"><div class="qb"><h2 tabindex="-1">${s[2]}</h2><p>${s[3]}</p>${tile(s[1], 'qbt')}</div></div></div>
     <div class="qbody">${VIEW[n]()}</div>
     <div class="qnav"><p class="qer" role="alert" hidden></p>${n ? '<button type="button" class="btn line" data-back>Back</button>' : '<span></span>'}<button type="submit" class="cta">${n === 3 ? 'Send my request' : 'Next'}</button></div>`;
-  summary(); save();
-  if (move) { form.querySelector('h2').focus({ preventScroll: true }); const y = form.getBoundingClientRect().top; const gap = innerWidth <= 700 ? 84 : 110; if (y < gap - 20 || y > innerHeight * .5) scrollTo({ top: scrollY + y - gap, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 }
 function fail(name, text) {
   const el = name && form.querySelector(`[name="${name}"]`), box = el && el.closest('.qi');
@@ -104,15 +127,23 @@ function fail(name, text) {
   else { const e = form.querySelector('.qer'); e.textContent = text; e.hidden = false; }
   return false;
 }
+const clear = () => { form.querySelectorAll('.qe,.qer').forEach(e => { e.hidden = true; }); form.querySelectorAll('.bad').forEach(e => e.classList.remove('bad')); };
+const reachable = () => {
+  if (!(S.name || '').trim()) return fail('name', 'Add your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.email || '').trim())) return fail('email', 'Check your email address.');
+  if (['WhatsApp', 'Phone call'].includes(S.reach) && (S.phone || '').replace(/\D/g, '').length < 7) return fail('phone', 'Add your number so I can reach you there.');
+  return true;
+};
+function checkAsk() {
+  clear();
+  if (!(S.ask || '').trim()) return fail('ask', 'Type your question. One sentence is fine.');
+  return reachable();
+}
 function check(n) {
-  form.querySelectorAll('.qe,.qer').forEach(e => { e.hidden = true; }); form.querySelectorAll('.bad').forEach(e => e.classList.remove('bad'));
+  clear();
   if (n === 0 && !S.need.length) return fail('', 'Pick at least one service so I know what you need.');
   if (n === 1 && !(S.details || '').trim()) return fail('details', 'Tell me a little about it. One sentence is fine.');
-  if (n === 3) {
-    if (!(S.name || '').trim()) return fail('name', 'Add your name.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.email || '').trim())) return fail('email', 'Check your email address.');
-    if (['WhatsApp', 'Phone call'].includes(S.reach) && (S.phone || '').replace(/\D/g, '').length < 7) return fail('phone', 'Add your number so I can reach you there.');
-  }
+  if (n === 3) return reachable();
   return true;
 }
 
@@ -131,6 +162,7 @@ form.addEventListener('click', e => {
 });
 form.addEventListener('submit', e => {
   e.preventDefault();
+  if (S.mode === 'ask') { if (checkAsk()) sendAsk(); return; }
   if (!check(S.step)) return;
   if (S.step < 3) { S.step++; S.seen = Math.max(S.seen, S.step); return draw(true); }
   if (!S.need.length) { S.step = 0; draw(true); return check(0); }
@@ -161,6 +193,23 @@ function send() {
     form.querySelector('[data-again]').addEventListener('click', () => draw(true)); summary();
     form.querySelector('h2').focus({ preventScroll: true }); form.scrollIntoView({ block: 'center' });
   }).catch(() => { btn.disabled = false; btn.textContent = 'Send my request'; fail('', 'That did not send. Your answers are still here, so please try again, or message me on WhatsApp.'); });
+}
+function sendAsk() {
+  const t = k => (S[k] || '').trim(), btn = form.querySelector('.qnav .cta'), first = t('name').split(/\s+/)[0], fd = new FormData();
+  const mail = [['name', t('name')], ['email', t('email')], ['phone_whatsapp', t('phone') || 'Not given'], ['best_way_to_reach', t('reach')], ['about', t('askAbout')], ['question', t('ask')]];
+  fd.append('_subject', 'New question from ' + t('name')); fd.append('_captcha', 'false'); fd.append('_template', 'table');
+  mail.forEach(([k, v]) => { if (v) fd.append(k, v); });
+  const dash = { name: t('name'), email: t('email'), phone_whatsapp: t('phone'), best_way_to_reach: t('reach'), services: 'General question', type: 'General question', details: t('ask') };
+  if (t('askAbout')) dash.general_question = 'About: ' + t('askAbout');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  const jobs = [window.dfySend(fd)];
+  if (window.DFY_DASH) jobs.push(fetch(window.DFY_DASH + '/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dash) }).then(r => { if (!r.ok) throw new Error('dashboard'); }));
+  Promise.any(jobs).then(() => {
+    S.ask = ''; S.askAbout = ''; save();
+    form.innerHTML = `<div class="qdone">${head('Thanks, ' + esc(first) + '!', 'Your question is in. I’ll get back to you within 1 to 2 business days.', 'circle-check-g')}<div class="acts"><a class="cta" href="portfolio">See my work</a><button type="button" class="btn line" data-again>Ask something else</button></div></div>`;
+    form.querySelector('[data-again]').addEventListener('click', () => draw(true));
+    form.querySelector('h2').focus({ preventScroll: true }); form.scrollIntoView({ block: 'center' });
+  }).catch(() => { btn.disabled = false; btn.textContent = 'Send my question'; fail('', 'That did not send. Your message is still here, so please try again, or message me on WhatsApp.'); });
 }
 /* on phones the floating WhatsApp button steps aside while the form is on screen */
 if ('IntersectionObserver' in window) new IntersectionObserver(e => document.body.classList.toggle('q-on', e[0].isIntersecting), { rootMargin: '-45% 0px 0px 0px' }).observe(form);

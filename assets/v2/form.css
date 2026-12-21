@@ -70,6 +70,18 @@
 .qnav .cta{border:0;cursor:pointer;min-width:190px;min-height:58px;font-size:17px}.qnav .btn{min-width:120px;box-shadow:inset 0 0 0 2px #DDC9F8;border:0}.qnav .cta:disabled{opacity:.7;cursor:default;transform:none}
 [hidden]{display:none!important}
 
+/* start a project, or just ask a question */
+.qcol{display:grid;gap:18px;min-width:0;align-content:start}
+.qmode{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:32px;background:#fff;box-shadow:0 6px 14px rgba(79,35,120,.08),0 22px 44px rgba(122,31,224,.14);scroll-margin-top:110px}
+.qmode button{display:flex;align-items:center;gap:14px;min-height:78px;padding:12px 18px 12px 14px;border:0;border-radius:25px;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.qmode img{width:50px;flex:none;filter:drop-shadow(0 7px 9px rgba(90,30,190,.24));transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.qmode span{min-width:0}.qmode b{display:block;font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.25}.qmode small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:#5D5669}
+.qmode button:hover{background:#F6EFFF}.qmode button:hover img{transform:rotate(-8deg) scale(1.08)}
+.qmode [aria-pressed=true],.qmode [aria-pressed=true]:hover{color:#fff;background:linear-gradient(140deg,#B03CFF,#8A2BF2 55%,#6A18D8);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 22px rgba(106,24,216,.28)}
+.qmode [aria-pressed=true] small{color:#F3E6FF}.qmode [aria-pressed=true] img{filter:drop-shadow(0 7px 9px rgba(40,0,90,.36))}
+.qmode button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.cgrid.q.ask .side>.qsum{display:none!important}
+
 /* what they have picked so far */
 .side>.qsum,.qsum{position:relative;border:0!important;border-radius:32px;padding:28px;color:#fff;background:linear-gradient(140deg,#B03CFF,#8A2BF2 55%,#6A18D8)!important;box-shadow:0 20px 40px rgba(106,24,216,.28)!important}
 .side>.qsum::after,.side>.qsum::before{display:none}
@@ -86,6 +98,7 @@
 @media(max-width:1060px){.cgrid.q{grid-template-columns:1fr}.side>.qsum{display:none}.qsum.in{display:block}}
 /* phones: short header, two services to a row, Back and Next always in reach */
 @media(max-width:700px){
+.qcol{gap:14px}.qmode{gap:6px;padding:6px;border-radius:26px;scroll-margin-top:84px}.qmode button{gap:10px;min-height:62px;padding:8px 10px;border-radius:20px}.qmode img{width:38px}.qmode b{font-size:15px}.qmode small{display:none}
 .panel:has(.cgrid.q){overflow:clip}.cgrid.q{gap:20px}.qf{border-radius:28px;overflow:clip}
 .qtop{padding:16px 14px 20px;background-size:76px 76px}
 .qst{margin-bottom:16px}.qst button{font-size:13px;gap:4px;min-width:56px;min-height:56px}.qst img{width:34px}.qst li+li::before{top:15px;height:3px;right:calc(50% + 23px);left:calc(-50% + 23px)}
@@ -137,3 +150,4 @@
 @media(prefers-reduced-motion:reduce){.dp *{transition:none!important}}
 .qi .dpb{display:flex;align-items:center;width:100%;min-height:54px;padding:10px 12px 10px 18px;border:2px solid #DDC9F8;border-radius:18px;background:#fff url(img/t/calendar-days-b.webp) right 12px center/30px auto no-repeat;color:var(--ink);font-size:16px;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 .qi .dpb.no{color:#776E85}.qi .dpb:hover{border-color:#C6A6F3}.qi .dpb:focus-visible{outline:0;border-color:var(--p);box-shadow:0 0 0 4px rgba(157,44,255,.16)}
+.ph .sub a{color:#8A16E8;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.ph .sub a:hover{color:#C21CE0}
