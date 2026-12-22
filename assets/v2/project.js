@@ -28,6 +28,7 @@ $$('video[data-player]').forEach(v=>{
 // Lightbox: opens the full design, fitted to the screen, with next and previous
 const lb=document.querySelector('.lightbox');if(!lb)return;
 const img=lb.querySelector('img'),n=lb.querySelector('.lb-n');
+if(!img.parentElement.classList.contains('lb-fig')){const f=document.createElement('span');f.className='lb-fig';img.before(f);f.append(img);}
 const items=$$('[data-lightbox]');let i=0,lastFocus=null;
 const show=k=>{
   i=(k+items.length)%items.length;const el=items[i];
