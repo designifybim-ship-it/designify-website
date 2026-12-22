@@ -49,3 +49,24 @@ let x0=null;
 lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);x0=null});
 })();
+// Previous / next project arrows that stay on screen while you scroll
+(()=>{const pg=document.querySelector('.pager');if(!pg)return;
+const chev=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const wrap=document.createElement('div');wrap.className='pfx';
+pg.querySelectorAll('a').forEach(a=>{const nx=a.classList.contains('next');const name=a.querySelector('b')?a.querySelector('b').textContent:'';const im=a.querySelector('img');
+ const el=document.createElement('a');el.href=a.getAttribute('href');el.className='pfx-a '+(nx?'nx':'pv');el.setAttribute('aria-label',(nx?'Next project: ':'Previous project: ')+name);
+ el.innerHTML=`<span class="pfx-b">${chev(nx?'M9 5l7 7-7 7':'M15 5l-7 7 7 7')}</span><span class="pfx-t">${im?`<img src="${im.getAttribute('src')}" alt="">`:''}<span><small>${nx?'Next project':'Previous project'}</small><b>${name}</b></span></span>`;
+ wrap.appendChild(el)});
+document.body.appendChild(wrap);
+const hero=document.querySelector('.ph');let past=false,end=false;
+const upd=()=>wrap.classList.toggle('on',past&&!end);
+if('IntersectionObserver' in window){
+ if(hero)new IntersectionObserver(es=>{past=!es[0].isIntersecting;upd()}).observe(hero);else{past=true}
+ new IntersectionObserver(es=>{end=es.some(e=>e.isIntersecting);upd()}).observe(pg);
+ const ft=document.querySelector('footer');if(ft)new IntersectionObserver(es=>{if(es[0].isIntersecting){end=true;upd()}}).observe(ft);
+}else{past=true;upd()}
+// soft fade when moving to another project
+const go=e=>{const a=e.currentTarget;if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();document.documentElement.classList.add('pleave');setTimeout(()=>{location.href=a.href},260)};
+document.querySelectorAll('.pfx-a,.pager a').forEach(a=>a.addEventListener('click',go));
+addEventListener('pageshow',()=>document.documentElement.classList.remove('pleave'));
+})();

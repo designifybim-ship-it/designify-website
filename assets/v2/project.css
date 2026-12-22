@@ -74,3 +74,38 @@
 }
 
 @media(max-width:720px){.lightbox img{max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}}
+/* Previous / next project arrows */
+.pfx{position:fixed;inset:0;pointer-events:none;z-index:55}
+.pfx-a{position:absolute;top:50%;display:flex;align-items:center;gap:0;pointer-events:auto;text-decoration:none;color:var(--ink);opacity:0;transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.pfx-a.pv{left:18px;transform:translate(-14px,-50%)}
+.pfx-a.nx{right:18px;flex-direction:row-reverse;transform:translate(14px,-50%)}
+.pfx.on .pfx-a{opacity:1;transform:translate(0,-50%)}
+.pfx:not(.on) .pfx-a{pointer-events:none}
+.pfx-b{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#9D2CFF,#D21CF2 55%,#6B7CFF);box-shadow:0 14px 30px rgba(122,31,224,.35);position:relative;z-index:2;transition:transform .25s}
+.pfx-b svg{width:26px;height:26px}
+.pfx-a.nx .pfx-b svg{animation:pfxR 2.8s ease-in-out infinite}
+.pfx-a.pv .pfx-b svg{animation:pfxL 2.8s ease-in-out infinite}
+@keyframes pfxR{0%,70%,100%{transform:none}80%{transform:translateX(4px)}90%{transform:translateX(-1px)}}
+@keyframes pfxL{0%,70%,100%{transform:none}80%{transform:translateX(-4px)}90%{transform:translateX(1px)}}
+.pfx-a:hover .pfx-b,.pfx-a:focus-visible .pfx-b{transform:scale(1.08)}
+.pfx-t{display:flex;align-items:center;gap:12px;max-width:0;overflow:hidden;opacity:0;white-space:nowrap;background:#fff;border-radius:20px;box-shadow:0 14px 30px rgba(122,31,224,.18);transition:max-width .4s cubic-bezier(.2,.7,.2,1),opacity .3s,padding .4s;padding:8px 0}
+.pfx-a.pv .pfx-t{margin-left:-28px;padding-left:0}
+.pfx-a.nx .pfx-t{margin-right:-28px;flex-direction:row-reverse;text-align:right}
+.pfx-a:hover .pfx-t,.pfx-a:focus-visible .pfx-t{max-width:320px;opacity:1}
+.pfx-a.pv:hover .pfx-t,.pfx-a.pv:focus-visible .pfx-t{padding:8px 18px 8px 40px}
+.pfx-a.nx:hover .pfx-t,.pfx-a.nx:focus-visible .pfx-t{padding:8px 40px 8px 18px}
+.pfx-t img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none}
+.pfx-t small{display:block;font-size:12px;color:var(--mut);line-height:1.3}
+.pfx-t b{display:block;font-size:15px;font-weight:700;line-height:1.3}
+html.pleave body{opacity:0;transition:opacity .25s}
+body{animation:pfade .4s ease both}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
+@media (max-width:1180px){.pfx-t{display:none}}
+@media (max-width:1180px){
+ .pfx-a{top:auto;bottom:22px}
+ .pfx-a.pv{left:16px;transform:translateY(14px)}
+ .pfx-a.nx{right:auto;left:78px;transform:translateY(14px)}
+ .pfx.on .pfx-a{transform:none}
+ .pfx-b{width:50px;height:50px}.pfx-b svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){.pfx-b svg{animation:none!important}body{animation:none}.pfx-a,.pfx-t{transition:none}}

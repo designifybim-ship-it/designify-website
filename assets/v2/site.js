@@ -175,3 +175,6 @@ if(!noCount&&!navigator.webdriver){const tell=o=>fetch(window.DFY_DASH+'/api/vis
 const hero=document.querySelector('.hero');
 if(hero&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>hero.classList.toggle('off',!e.isIntersecting))).observe(hero)}
 })();
+// Discourage casual saving of images: no right-click menu or dragging on images
+document.addEventListener('contextmenu',e=>{if(e.target instanceof Element&&e.target.closest('img,.shot,.ab-img,.vp,.lb-fig,.wmi'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target instanceof Element&&e.target.closest('img'))e.preventDefault()});
