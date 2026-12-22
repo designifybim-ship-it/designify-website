@@ -820,3 +820,24 @@ h2{letter-spacing:-.01em}
 @media(min-width:1100px){.ad-pl .art{justify-items:end;padding-right:60px}.ad-pl .stick{left:auto!important;right:454px}.ad-pl .pfl[src*="star"]{right:0!important;top:4%!important}.ad-pl .pfl[src*="heart"]{left:2%!important}}
 @media(max-width:1099px){.ad-pl .stick{display:none}}
 .fnote{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--mut)}
+
+/* Web & Digital ad, redesigned Dec 22 */
+.ad.ad-web{background:radial-gradient(55% 70% at 78% 20%,rgba(255,255,255,.25),rgba(255,255,255,0) 60%),linear-gradient(125deg,#6B7CFF 0%,#9D2CFF 45%,#D21CF2 100%)}
+.ad.ad-web::before{display:none}
+.ad-web .art{min-height:540px}
+.ad-web .orb{position:absolute;border-radius:50%;pointer-events:none}
+.ad-web .o1{width:420px;height:420px;right:-90px;top:-110px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(107,124,255,.0) 70%)}
+.ad-web .o2{width:260px;height:260px;left:-40px;bottom:-90px;background:linear-gradient(135deg,rgba(210,28,242,.55),rgba(107,124,255,.35))}
+.ad-web .bw{position:absolute;right:7%;top:7%;width:78%;z-index:2;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 34px 70px rgba(40,0,90,.38)}
+.ad-web .bw-bar{display:flex;align-items:center;gap:7px;padding:12px 14px}
+.ad-web .bw-bar i{width:11px;height:11px;border-radius:50%;background:#9D2CFF}
+.ad-web .bw-bar i:nth-child(2){background:#D21CF2}.ad-web .bw-bar i:nth-child(3){background:#6B7CFF}
+.ad-web .bw-bar span{margin-left:8px;flex:1;padding:6px 12px;border-radius:10px;background:#F4ECFF;color:#6F6A7C;font-size:12px;font-weight:600;line-height:1.3}
+.ad-web .bw img{display:block;width:100%;height:auto}
+.ad-web .bk{position:absolute;left:3%;bottom:8%;z-index:4;display:flex;gap:12px;align-items:center;padding:12px 20px 12px 12px;background:#fff;color:#1E1B2E;border-radius:20px;box-shadow:0 22px 44px rgba(40,0,90,.3)}
+.ad-web .bk img{width:52px;height:auto}
+.ad-web .bk small{display:block;font-size:12px;font-weight:600;color:var(--p);line-height:1.3}
+.ad-web .bk b{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.ad-web .bk span{display:block;font-size:12.5px;color:var(--mut);line-height:1.3}
+.ad-web .stick{right:5%;bottom:4%}
+@media(max-width:820px){.ad-web .art{min-height:400px}.ad-web .bw{right:5%;left:5%;width:auto;top:4%}.ad-web .bk{left:5%;bottom:6%;padding:10px 14px 10px 10px}.ad-web .bk img{width:42px}.ad-web .bk b{font-size:14px}.ad-web .stick{display:none}}
