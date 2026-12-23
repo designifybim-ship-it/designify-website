@@ -841,7 +841,8 @@ h2{letter-spacing:-.01em}
 /* One faded white Designify logo across each design (Dec 22, Ariel's request) */
 .shot,.p-gallery .ab-img,.vp,.wmi,.lb-fig{position:relative}
 .wmi{display:block}
-.shot::after,.p-gallery .ab-img::after,.vp::after,.wmi::after,.lb-fig::after{content:"";position:absolute;inset:0;background:url(/assets/v2/img/designify-logo-white.png) center/55% auto no-repeat;opacity:.4;pointer-events:none;z-index:2}
+.shot::before,.p-gallery .ab-img::after,.vp::after,.wmi::after,.lb-fig::after{content:"";position:absolute;inset:0;width:auto;height:auto;background:url(/assets/v2/img/designify-logo-white.png) center/55% auto no-repeat;opacity:.4;pointer-events:none;z-index:2}
 .shot figcaption,.shot .go,.vp-big,.vp-snd{z-index:3}
+.p-gallery .ab-img img{display:block}
 .shot img,.ab-img img,.lb-fig img,.wmi img,.pfx img,.pager img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
 @media(min-width:721px){.fbar{padding-right:84px}}
